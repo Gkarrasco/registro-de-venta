@@ -644,46 +644,116 @@ with tab_inventario:
 
 # 4. PESTAÑA DE CLIENTES
 with tab_clientes:
-    st.subheader("Directorio de Clientes (Haz doble clic para editar datos o usa '+' para agregar)")
-    
-    df_cli = pd.DataFrame(datos["clientes"]) if datos["clientes"] else pd.DataFrame(columns=["nombre", "telefono", "saldo"])
-    
-    # Asegurar que las columnas existan y tengan el tipo correcto
-    if "telefono" not in df_cli.columns:
-        df_cli["telefono"] = ""
-    if "saldo" not in df_cli.columns:
-        df_cli["saldo"] = 0.0
-        
-    df_cli["telefono"] = df_cli["telefono"].fillna("").astype(str)
-    df_cli["saldo"] = pd.to_numeric(df_cli["saldo"], errors="coerce").fillna(0.0)
+    st.subheader("👥 Directorio de Clientes")
 
-    df_cli_editado = st.data_editor(
-        df_cli,
-        num_rows="dynamic",
-        use_container_width=True,
-        hide_index=True,
-        key="editor_clientes",
-        column_config={
-            "nombre": st.column_config.TextColumn("Nombre Completo", required=True),
-            "telefono": st.column_config.TextColumn("Teléfono (WhatsApp)", default=""),
-            "saldo": st.column_config.NumberColumn("Saldo Pendiente ($)", min_value=0.0, format="$%.2f", default=0.0)
-        }
-    )
-    
-    if st.button("💾 Guardar Cambios en Clientes", type="primary", use_container_width=True):
-        # Eliminar filas sin nombre o con nombre vacío
-        df_cli_limpio = df_cli_editado.dropna(subset=["nombre"]).copy()
-        df_cli_limpio = df_cli_limpio[df_cli_limpio["nombre"].astype(str).str.strip() != ""]
+    # 1. FORMULARIO RÁPIDO PARA AGREGAR CLIENTE NUEVO
+    with st.expander("➕ Registrar Nuevo Cliente", expanded=False):
+        with st.form("form_nuevo_cliente", clear_on_submit=True):
+            c_nom, c_tel, c_sal = st.columns([2, 1.5, 1])
+            nuevo_nombre = c_nom.text_input("Nombre Completo *").strip()
+            nuevo_tel = c_tel.text_input("Teléfono (WhatsApp)").strip()
+            nuevo_saldo = c_sal.number_input("Saldo Inicial ($)", min_value=0.0, value=0.0, step=50.0)
+
+            if st.form_submit_button("✅ Guardar Cliente", type="primary", use_container_width=True):
+                if not nuevo_nombre:
+                    st.warning("El nombre del cliente es obligatorio.")
+                elif any(c["nombre"].strip().lower() == nuevo_nombre.lower() for c in datos["clientes"]):
+                    st.error("Ya existe un cliente registrado con ese nombre.")
+                else:
+                    datos["clientes"].append({
+                        "nombre": nuevo_nombre,
+                        "telefono": nuevo_tel,
+                        "saldo": float(nuevo_saldo)
+                    })
+                    datos["clientes"] = sorted(datos["clientes"], key=lambda x: x["nombre"].lower())
+                    guardar_datos(ARCHIVO_DATOS, datos)
+                    st.success(f"¡Cliente '{nuevo_nombre}' agregado!")
+                    st.rerun()
+
+    # 2. TABLA EDITABLE DE CLIENTES EXISTENTES
+    if not datos["clientes"]:
+        st.info("Aún no tienes clientes registrados.")
+    else:
+        st.caption("Haz doble clic en cualquier celda para editar y luego presiona **Guardar Cambios**.")
+        df_cli = pd.DataFrame(datos["clientes"])
         
-        # Reemplazar valores vacíos (NaN) por valores válidos para JSON
-        df_cli_limpio["nombre"] = df_cli_limpio["nombre"].astype(str).str.strip()
-        df_cli_limpio["telefono"] = df_cli_limpio["telefono"].fillna("").astype(str).str.strip()
-        df_cli_limpio["saldo"] = pd.to_numeric(df_cli_limpio["saldo"], errors="coerce").fillna(0.0)
-        
-        datos["clientes"] = df_cli_limpio.to_dict(orient="records")
-        guardar_datos(ARCHIVO_DATOS, datos)
-        st.success("¡Directorio de clientes actualizado!")
-        st.rerun()
+        if "telefono" not in df_cli.columns:
+            df_cli["telefono"] = ""
+        if "saldo" not in df_cli.columns:
+            df_cli["saldo"] = 0.0
+            
+        df_cli["telefono"] = df_cli["telefono"].fillna("").astype(str)
+        df_cli["saldo"] = pd.to_numeric(df_cli["saldo"], errors="coerce").fillna(0.0)
+        df_cli = df_cli.sort_values(by="nombre", key=lambda col: col.astype(str).str.lower()).reset_index(drop=True)
+
+        df_cli_editado = st.data_editor(
+            df_cli,
+            num_rows="fixed",
+            use_container_width=True,
+            hide_index=True,
+            key="editor_clientes",
+            column_config={
+                "nombre": st.column_config.TextColumn("Nombre Completo", required=True),
+                "telefono": st.column_config.TextColumn("Teléfono (WhatsApp)", default=""),
+                "saldo": st.column_config.NumberColumn("Saldo Pendiente ($)", min_value=0.0, format="$%.2f", default=0.0)
+            }
+        )
+
+        if st.button("💾 Guardar Cambios Editados", type="primary", use_container_width=True):
+            df_cli_limpio = df_cli_editado.dropna(subset=["nombre"]).copy()
+            df_cli_limpio = df_cli_limpio[df_cli_limpio["nombre"].astype(str).str.strip() != ""]
+            
+            df_cli_limpio["nombre"] = df_cli_limpio["nombre"].astype(str).str.strip()
+            df_cli_limpio["telefono"] = df_cli_limpio["telefono"].fillna("").astype(str).str.strip()
+            df_cli_limpio["saldo"] = pd.to_numeric(df_cli_limpio["saldo"], errors="coerce").fillna(0.0)
+            
+            datos["clientes"] = sorted(df_cli_limpio.to_dict(orient="records"), key=lambda x: x["nombre"].lower())
+            guardar_datos(ARCHIVO_DATOS, datos)
+            st.success("¡Cambios guardados correctamente!")
+            st.rerun()
+
+        st.divider()
+
+        # 3. SECCIÓN PARA EDITAR POR FORMULARIO O ELIMINAR CLIENTE (MUY CÓMODO EN CELULAR)
+        with st.expander("✏️ Editar o Eliminar un Cliente Específico"):
+            nombres_clientes = [c["nombre"] for c in datos["clientes"]]
+            cliente_sel_gestion = st.selectbox("Selecciona el cliente:", nombres_clientes, key="sel_gestion_cli")
+            
+            idx_cli = next((i for i, c in enumerate(datos["clientes"]) if c["nombre"] == cliente_sel_gestion), None)
+            
+            if idx_cli is not None:
+                cli_actual = datos["clientes"][idx_cli]
+                
+                with st.form("form_editar_individual"):
+                    ed_nombre = st.text_input("Nombre", value=cli_actual["nombre"]).strip()
+                    ed_tel = st.text_input("Teléfono (WhatsApp)", value=str(cli_actual.get("telefono", ""))).strip()
+                    ed_saldo = st.number_input("Saldo Pendiente ($)", min_value=0.0, value=float(cli_actual.get("saldo", 0.0)), step=50.0)
+                    
+                    if st.form_submit_button("🔄 Actualizar Datos del Cliente", use_container_width=True):
+                        if not ed_nombre:
+                            st.warning("El nombre no puede quedar vacío.")
+                        else:
+                            datos["clientes"][idx_cli] = {
+                                "nombre": ed_nombre,
+                                "telefono": ed_tel,
+                                "saldo": float(ed_saldo)
+                            }
+                            datos["clientes"] = sorted(datos["clientes"], key=lambda x: x["nombre"].lower())
+                            guardar_datos(ARCHIVO_DATOS, datos)
+                            st.success(f"Datos de '{ed_nombre}' actualizados.")
+                            st.rerun()
+
+                st.markdown("---")
+                if cli_actual.get("saldo", 0) > 0:
+                    st.warning(f"⚠️ Este cliente aún tiene un saldo pendiente de **${cli_actual['saldo']:,.2f}**.")
+                
+                confirmar_del = st.checkbox(f"Confirmo que deseo eliminar permanentemente a **{cliente_sel_gestion}**", key="chk_del_cli")
+                if st.button("🗑️ Eliminar Cliente", type="primary", use_container_width=True, disabled=not confirmar_del):
+                    datos["clientes"].pop(idx_cli)
+                    guardar_datos(ARCHIVO_DATOS, datos)
+                    st.success(f"Cliente '{cliente_sel_gestion}' eliminado del directorio.")
+                    st.rerun()
+
 
                 
 # 5. PESTAÑA DE HISTORIAL Y GANANCIAS
