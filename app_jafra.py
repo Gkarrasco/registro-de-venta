@@ -627,6 +627,16 @@ with tab_clientes:
     st.subheader("Directorio de Clientes (Haz doble clic para editar datos o usa '+' para agregar)")
     
     df_cli = pd.DataFrame(datos["clientes"]) if datos["clientes"] else pd.DataFrame(columns=["nombre", "telefono", "saldo"])
+    
+    # Asegurar que las columnas existan y tengan el tipo correcto
+    if "telefono" not in df_cli.columns:
+        df_cli["telefono"] = ""
+    if "saldo" not in df_cli.columns:
+        df_cli["saldo"] = 0.0
+        
+    df_cli["telefono"] = df_cli["telefono"].fillna("").astype(str)
+    df_cli["saldo"] = pd.to_numeric(df_cli["saldo"], errors="coerce").fillna(0.0)
+
     df_cli_editado = st.data_editor(
         df_cli,
         num_rows="dynamic",
@@ -635,13 +645,21 @@ with tab_clientes:
         key="editor_clientes",
         column_config={
             "nombre": st.column_config.TextColumn("Nombre Completo", required=True),
-            "telefono": st.column_config.TextColumn("Teléfono (WhatsApp)"),
-            "saldo": st.column_config.NumberColumn("Saldo Pendiente ($)", min_value=0.0, format="$%.2f")
+            "telefono": st.column_config.TextColumn("Teléfono (WhatsApp)", default=""),
+            "saldo": st.column_config.NumberColumn("Saldo Pendiente ($)", min_value=0.0, format="$%.2f", default=0.0)
         }
     )
     
-    if st.button("💾 Guardar Cambios en Clientes", type="primary"):
-        df_cli_limpio = df_cli_editado.dropna(subset=["nombre"])
+    if st.button("💾 Guardar Cambios en Clientes", type="primary", use_container_width=True):
+        # Eliminar filas sin nombre o con nombre vacío
+        df_cli_limpio = df_cli_editado.dropna(subset=["nombre"]).copy()
+        df_cli_limpio = df_cli_limpio[df_cli_limpio["nombre"].astype(str).str.strip() != ""]
+        
+        # Reemplazar valores vacíos (NaN) por valores válidos para JSON
+        df_cli_limpio["nombre"] = df_cli_limpio["nombre"].astype(str).str.strip()
+        df_cli_limpio["telefono"] = df_cli_limpio["telefono"].fillna("").astype(str).str.strip()
+        df_cli_limpio["saldo"] = pd.to_numeric(df_cli_limpio["saldo"], errors="coerce").fillna(0.0)
+        
         datos["clientes"] = df_cli_limpio.to_dict(orient="records")
         guardar_datos(ARCHIVO_DATOS, datos)
         st.success("¡Directorio de clientes actualizado!")
