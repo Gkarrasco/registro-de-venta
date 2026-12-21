@@ -1,0 +1,2083 @@
+{
+    "productos": [
+        {
+            "codigo": "10101",
+            "nombre": "Navigo Homme 100ml",
+            "costo": 428.0,
+            "precio": 856.0,
+            "stock": 4
+        },
+        {
+            "codigo": "20201",
+            "nombre": "Royal Jelly Suero 30ml",
+            "costo": 275.0,
+            "precio": 550.0,
+            "stock": 2
+        },
+        {
+            "codigo": "4658",
+            "nombre": "JF9 Black Desodorante en Barra 60 g",
+            "costo": 82.36,
+            "precio": 165.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4659",
+            "nombre": "JF9 Black Desodorante en Aerosol 90 g",
+            "costo": 117.74,
+            "precio": 235.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4660",
+            "nombre": "JF9 Black Loción para después de afeitarse 75 ml",
+            "costo": 74.24,
+            "precio": 148.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74988",
+            "nombre": "JF9 Black Colonia 90 ml",
+            "costo": 192.56,
+            "precio": 385.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74379",
+            "nombre": "Double Nature Glam Agua de Tocador 100 ml",
+            "costo": 217.5,
+            "precio": 435.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74411",
+            "nombre": "Double Nature Rock Agua de Tocador 100 ml",
+            "costo": 217.5,
+            "precio": 435.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74399",
+            "nombre": "Double Nature Glam Roll-On Desodorante Antitranspirante 60 ml",
+            "costo": 54.52,
+            "precio": 109.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74397",
+            "nombre": "Double Nature Devil Roll-On Desodorante Antitranspirante 60 ml",
+            "costo": 54.52,
+            "precio": 109.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74442",
+            "nombre": "Double Nature Sexy Roll-On Desodorante Antitranspirante 60 ml",
+            "costo": 54.52,
+            "precio": 109.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74398",
+            "nombre": "Double Nature Angel Roll-On Desodorante Antitranspirante 60 ml",
+            "costo": 54.52,
+            "precio": 109.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74400",
+            "nombre": "Double Nature Rock Roll-On Desodorante Antitranspirante 60 ml",
+            "costo": 54.52,
+            "precio": 109.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74506",
+            "nombre": "Double Nature Angel Loción Corporal 75 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74393",
+            "nombre": "Double Nature Rock Loción Corporal 75 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74394",
+            "nombre": "Double Nature Glam Loción Corporal 75 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74434",
+            "nombre": "Double Nature Sexy Loción Corporal 75 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74503",
+            "nombre": "Double Nature Devil Loción Corporal 75 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22219",
+            "nombre": "SET ENCANTO ROSA",
+            "costo": 434.42,
+            "precio": 869.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22215",
+            "nombre": "SET ELEGANCIA QUE BRILLA",
+            "costo": 604.36,
+            "precio": 1209.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22220",
+            "nombre": "SET CELEBRA Y BRILLA",
+            "costo": 744.14,
+            "precio": 1489.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22216",
+            "nombre": "SET TESORO DORADO",
+            "costo": 499.38,
+            "precio": 999.0,
+            "stock": 0
+        },
+        {
+            "codigo": "41988",
+            "nombre": "Royal Jelly Crema Facial Hidratante 30 ml",
+            "costo": 199.52,
+            "precio": 399.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22214",
+            "nombre": "SET RENOVACIÓN REAL",
+            "costo": 489.52,
+            "precio": 979.0,
+            "stock": 0
+        },
+        {
+            "codigo": "20221",
+            "nombre": "Royal Ginger Aceite Corporal 475 ml",
+            "costo": 274.34,
+            "precio": 549.0,
+            "stock": 0
+        },
+        {
+            "codigo": "79220",
+            "nombre": "Royal Jelly Crema Corporal Hidratación Inmediata 475 ml",
+            "costo": 279.56,
+            "precio": 559.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4330",
+            "nombre": "Royal Jelly Crema para Manos 75 ml",
+            "costo": 89.32,
+            "precio": 179.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74561",
+            "nombre": "Cepillo Corporal",
+            "costo": 59.74,
+            "precio": 119.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22226",
+            "nombre": "SET NAVIDAD QUE CONSIENTE",
+            "costo": 424.56,
+            "precio": 849.0,
+            "stock": 0
+        },
+        {
+            "codigo": "81146",
+            "nombre": "Botanical Expertise Mascarilla para Cabello Reparadora Intensiva 200 ml",
+            "costo": 151.96,
+            "precio": 304.0,
+            "stock": 0
+        },
+        {
+            "codigo": "21780",
+            "nombre": "Botanical Expertise Aceite Perfeccionador para el Cabello 10 en 1 / 98 ml",
+            "costo": 142.68,
+            "precio": 285.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22270",
+            "nombre": "SET CANDY DIAMOND",
+            "costo": 224.46,
+            "precio": 449.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22271",
+            "nombre": "SET RED KISS",
+            "costo": 224.46,
+            "precio": 449.0,
+            "stock": 0
+        },
+        {
+            "codigo": "66213",
+            "nombre": "JAFRA Beauty Paleta de Sombras para Párpados Glam 5.4 g",
+            "costo": 272.6,
+            "precio": 545.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74965",
+            "nombre": "Queen by JAFRA Ruby Agua de Perfume 50 ml",
+            "costo": 284.78,
+            "precio": 570.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74418",
+            "nombre": "Double Nature Devil Agua de Tocador 50 ml",
+            "costo": 124.7,
+            "precio": 249.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22235",
+            "nombre": "MEZCLA PASIÓN REBELDE",
+            "costo": 334.08,
+            "precio": 669.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74489",
+            "nombre": "Eau d'Arômes Vitalité Colonia Revitalizante para el Cuerpo 100 ml",
+            "costo": 192.56,
+            "precio": 385.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74415",
+            "nombre": "Double Nature Angel Agua de Tocador 50 ml",
+            "costo": 124.7,
+            "precio": 249.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22236",
+            "nombre": "MEZCLA ELEGANCIA NATURAL",
+            "costo": 269.7,
+            "precio": 539.0,
+            "stock": 0
+        },
+        {
+            "codigo": "78615",
+            "nombre": "Adorisse Irresistible Agua de Perfume 50 ml",
+            "costo": 319.58,
+            "precio": 639.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74487",
+            "nombre": "Eau d'Arômes Femme Colonia Revitalizante para el Cuerpo 100 ml",
+            "costo": 207.64,
+            "precio": 415.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68298",
+            "nombre": "Queen by JAFRA Agua de Perfume 50 ml",
+            "costo": 309.72,
+            "precio": 619.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74425",
+            "nombre": "Double Nature Sexy Agua de Tocador 50 ml",
+            "costo": 136.3,
+            "precio": 273.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51160",
+            "nombre": "JAFRA Sweetie Fantasy Agua de Tocador 50 ml",
+            "costo": 164.72,
+            "precio": 329.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4318",
+            "nombre": "JAFRA Sweetie Pop Agua de Tocador 30 ml",
+            "costo": 144.42,
+            "precio": 289.0,
+            "stock": 0
+        },
+        {
+            "codigo": "82406",
+            "nombre": "JAFRA Sweetie Agua de Tocador 50 ml",
+            "costo": 179.22,
+            "precio": 358.0,
+            "stock": 0
+        },
+        {
+            "codigo": "20358",
+            "nombre": "Disney Princess Belle Fragancia Corporal 240 ml",
+            "costo": 152.54,
+            "precio": 305.0,
+            "stock": 0
+        },
+        {
+            "codigo": "20356",
+            "nombre": "Disney Princess Rapunzel Fragancia Corporal 240 ml",
+            "costo": 152.54,
+            "precio": 305.0,
+            "stock": 0
+        },
+        {
+            "codigo": "20359",
+            "nombre": "Disney Princess Cinderella Fragancia Corporal 240 ml",
+            "costo": 152.54,
+            "precio": 305.0,
+            "stock": 0
+        },
+        {
+            "codigo": "20357",
+            "nombre": "Disney Princess Ariel Fragancia Corporal 240 ml",
+            "costo": 152.54,
+            "precio": 305.0,
+            "stock": 0
+        },
+        {
+            "codigo": "69646",
+            "nombre": "JAFRA Bubblegum Cherry Agua de Tocador 50 ml",
+            "costo": 184.44,
+            "precio": 369.0,
+            "stock": 0
+        },
+        {
+            "codigo": "84501",
+            "nombre": "Zoogar Agua de Tocador 50 ml",
+            "costo": 177.48,
+            "precio": 355.0,
+            "stock": 0
+        },
+        {
+            "codigo": "78617",
+            "nombre": "Adorisse Enigmatic Agua de Perfume 50 ml",
+            "costo": 294.64,
+            "precio": 589.0,
+            "stock": 0
+        },
+        {
+            "codigo": "73116",
+            "nombre": "Meet me in Dubai Agua de Perfume 50 ml",
+            "costo": 292.32,
+            "precio": 585.0,
+            "stock": 0
+        },
+        {
+            "codigo": "7808",
+            "nombre": "JAFRA Reflections Agua de Tocador 50 ml",
+            "costo": 239.54,
+            "precio": 479.0,
+            "stock": 0
+        },
+        {
+            "codigo": "872",
+            "nombre": "Pastel Agua de Tocador 60 ml",
+            "costo": 212.28,
+            "precio": 425.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56391",
+            "nombre": "JAFRA You Bloom Agua de Tocador 60 ml",
+            "costo": 214.6,
+            "precio": 429.0,
+            "stock": 0
+        },
+        {
+            "codigo": "81211",
+            "nombre": "Vesen Agua de Tocador 50 ml",
+            "costo": 204.74,
+            "precio": 409.0,
+            "stock": 0
+        },
+        {
+            "codigo": "81955",
+            "nombre": "Vesen Life Agua de Tocador 50 ml",
+            "costo": 204.74,
+            "precio": 409.0,
+            "stock": 0
+        },
+        {
+            "codigo": "37999",
+            "nombre": "Navigo Ocean Femme Agua de Tocador 50 ml",
+            "costo": 234.32,
+            "precio": 469.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4314",
+            "nombre": "Navigo Ocean Homme Agua de Tocador 100 ml",
+            "costo": 239.54,
+            "precio": 479.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22227",
+            "nombre": "SET FRESCURA Y PROTECCIÓN",
+            "costo": 244.18,
+            "precio": 489.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22221",
+            "nombre": "SET FRESCURA Y CUIDADO",
+            "costo": 244.18,
+            "precio": 489.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74508",
+            "nombre": "Eau d'Arômes Homme Agua de Tocador 100 ml",
+            "costo": 199.52,
+            "precio": 399.0,
+            "stock": 0
+        },
+        {
+            "codigo": "20361",
+            "nombre": "Eau d'Arômes Desodorante en Barra 60 g",
+            "costo": 82.36,
+            "precio": 165.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74485",
+            "nombre": "Eau d'Arômes Homme Liberté Agua de Tocador 100 ml",
+            "costo": 199.52,
+            "precio": 399.0,
+            "stock": 0
+        },
+        {
+            "codigo": "83362",
+            "nombre": "Blazon Agua de Tocador 100 ml",
+            "costo": 264.48,
+            "precio": 529.0,
+            "stock": 0
+        },
+        {
+            "codigo": "58433",
+            "nombre": "Yitsu Magnetic Agua de Tocador 100 ml",
+            "costo": 284.78,
+            "precio": 570.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74526",
+            "nombre": "Legend Hypnotic For Men Agua de Perfume 100 ml",
+            "costo": 299.28,
+            "precio": 599.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74982",
+            "nombre": "Absolute by Jafra Incense Agua de Perfume 100 ml",
+            "costo": 449.5,
+            "precio": 899.0,
+            "stock": 0
+        },
+        {
+            "codigo": "42296",
+            "nombre": "Absolute by Jafra Whiskey Agua de Perfume 100 ml",
+            "costo": 449.5,
+            "precio": 899.0,
+            "stock": 0
+        },
+        {
+            "codigo": "42160",
+            "nombre": "Absolute by Jafra Leather Agua de Perfume 100 ml",
+            "costo": 269.7,
+            "precio": 539.0,
+            "stock": 0
+        },
+        {
+            "codigo": "66376",
+            "nombre": "JAFRA (You) Earth Agua de Perfume 100 ml",
+            "costo": 272.6,
+            "precio": 545.0,
+            "stock": 0
+        },
+        {
+            "codigo": "67763",
+            "nombre": "Mochila Plegable",
+            "costo": 149.64,
+            "precio": 299.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68283",
+            "nombre": "Double Nature Men Good Devil Agua de Tocador 50 ml",
+            "costo": 124.7,
+            "precio": 249.0,
+            "stock": 0
+        },
+        {
+            "codigo": "58458",
+            "nombre": "Double Nature Men Bad Angel Agua de Tocador 50 ml",
+            "costo": 124.7,
+            "precio": 249.0,
+            "stock": 0
+        },
+        {
+            "codigo": "58566",
+            "nombre": "Super Skid Agua de Tocador 50 ml",
+            "costo": 142.68,
+            "precio": 285.0,
+            "stock": 0
+        },
+        {
+            "codigo": "80998",
+            "nombre": "Skid Rock Agua de Tocador 50 ml",
+            "costo": 142.68,
+            "precio": 285.0,
+            "stock": 0
+        },
+        {
+            "codigo": "58562",
+            "nombre": "Super Coreta Colonia 50 ml",
+            "costo": 142.68,
+            "precio": 285.0,
+            "stock": 0
+        },
+        {
+            "codigo": "21812",
+            "nombre": "Coreta Heart Colonia 50 ml",
+            "costo": 142.68,
+            "precio": 285.0,
+            "stock": 0
+        },
+        {
+            "codigo": "82721",
+            "nombre": "Tender Moments Colonia para Mamá y Bebé 100 ml",
+            "costo": 129.34,
+            "precio": 259.0,
+            "stock": 0
+        },
+        {
+            "codigo": "82134",
+            "nombre": "Tender Moments Crema Corporal para Mamá y Bebé 125 ml",
+            "costo": 102.66,
+            "precio": 205.0,
+            "stock": 0
+        },
+        {
+            "codigo": "58335",
+            "nombre": "Tender Moments Nube Crema para Prevenir Rozaduras 50 ml",
+            "costo": 112.52,
+            "precio": 225.0,
+            "stock": 0
+        },
+        {
+            "codigo": "58331",
+            "nombre": "Tender Moments Nube Colonia 100 ml",
+            "costo": 149.64,
+            "precio": 299.0,
+            "stock": 0
+        },
+        {
+            "codigo": "58319",
+            "nombre": "Tender Moments One 2 Four Shampoo para Cabello 500 ml",
+            "costo": 229.68,
+            "precio": 459.0,
+            "stock": 0
+        },
+        {
+            "codigo": "67906",
+            "nombre": "Tender Moments One 2 Four Crema Sólida Corporal 250 g",
+            "costo": 169.36,
+            "precio": 339.0,
+            "stock": 0
+        },
+        {
+            "codigo": "48015",
+            "nombre": "Tender Moments One 2 Four Colonia para Niños 100 ml",
+            "costo": 142.68,
+            "precio": 285.0,
+            "stock": 0
+        },
+        {
+            "codigo": "73184",
+            "nombre": "Royal Almond Manteca Corporal 200 g",
+            "costo": 168.2,
+            "precio": 336.0,
+            "stock": 0
+        },
+        {
+            "codigo": "73216",
+            "nombre": "Royal Olive Manteca Corporal 200 g",
+            "costo": 168.2,
+            "precio": 336.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74388",
+            "nombre": "Royal Almond Loción Corporal 225 ml",
+            "costo": 147.32,
+            "precio": 295.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74383",
+            "nombre": "Royal Almond Aceite Corporal 225 ml",
+            "costo": 129.34,
+            "precio": 259.0,
+            "stock": 0
+        },
+        {
+            "codigo": "69606",
+            "nombre": "Royal Almond Crema para Manos 75 ml",
+            "costo": 141.52,
+            "precio": 283.0,
+            "stock": 0
+        },
+        {
+            "codigo": "69613",
+            "nombre": "Royal Olive Exfoliante Corporal 200 ml",
+            "costo": 168.2,
+            "precio": 336.0,
+            "stock": 0
+        },
+        {
+            "codigo": "69611",
+            "nombre": "Royal Olive Loción Corporal 475 ml",
+            "costo": 244.76,
+            "precio": 490.0,
+            "stock": 0
+        },
+        {
+            "codigo": "69609",
+            "nombre": "Royal Olive Aceite Corporal 475 ml",
+            "costo": 274.34,
+            "precio": 549.0,
+            "stock": 0
+        },
+        {
+            "codigo": "69612",
+            "nombre": "Royal Olive Crema para Manos 75 ml",
+            "costo": 141.52,
+            "precio": 283.0,
+            "stock": 0
+        },
+        {
+            "codigo": "69614",
+            "nombre": "Royal Rose Aceite Corporal 475 ml",
+            "costo": 274.34,
+            "precio": 549.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22234",
+            "nombre": "SET CONFORT SUBLIME",
+            "costo": 299.28,
+            "precio": 599.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56485",
+            "nombre": "JAFRA Spa Mascarilla para Cabello y Cuero Cabelludo 200 g",
+            "costo": 218.08,
+            "precio": 436.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56468",
+            "nombre": "JAFRA Spa Exfoliante Corporal con Extracto de Jengibre y Sal Marina 300 g",
+            "costo": 227.36,
+            "precio": 455.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56486",
+            "nombre": "JAFRA Spa Mascarilla de Lodo Facial y Corporal 75 g",
+            "costo": 124.12,
+            "precio": 248.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56487",
+            "nombre": "JAFRA Spa Crema Corporal Hidratante y Tonificante 200 g",
+            "costo": 211.12,
+            "precio": 422.0,
+            "stock": 0
+        },
+        {
+            "codigo": "86672",
+            "nombre": "JAFRA Daily Roll-On Desodorante Antitranspirante con Efecto Aclarador 60 ml",
+            "costo": 52.78,
+            "precio": 106.0,
+            "stock": 0
+        },
+        {
+            "codigo": "55507",
+            "nombre": "JAFRA Daily Roll-On Desodorante 0% Aluminio Pepino Fresco 60 ml",
+            "costo": 68.44,
+            "precio": 137.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4362",
+            "nombre": "JAFRA Sun Protector Solar Corporal Amplio Espectro FPS 50+ Protección Muy Alta 125 ml",
+            "costo": 249.4,
+            "precio": 499.0,
+            "stock": 0
+        },
+        {
+            "codigo": "3929",
+            "nombre": "JAFRA Sun Loción para Después del Sol 125 ml",
+            "costo": 164.72,
+            "precio": 329.0,
+            "stock": 0
+        },
+        {
+            "codigo": "20200",
+            "nombre": "JAFRA Sun Protector Solar Facial Con Color Amplio Espectro FPS 50+ Protección Muy Alta 50 ml",
+            "costo": 149.64,
+            "precio": 299.0,
+            "stock": 0
+        },
+        {
+            "codigo": "3930",
+            "nombre": "JAFRA Sun Protector Solar Facial Amplio Espectro FPS 50+ Protección Muy Alta 50 ml",
+            "costo": 149.64,
+            "precio": 299.0,
+            "stock": 0
+        },
+        {
+            "codigo": "33384",
+            "nombre": "Royal Boost Crema para Contorno de Ojos 15 ml",
+            "costo": 95.12,
+            "precio": 190.0,
+            "stock": 0
+        },
+        {
+            "codigo": "73106",
+            "nombre": "Biolab Suero Minimizador de Ojeras 30 ml",
+            "costo": 274.34,
+            "precio": 549.0,
+            "stock": 0
+        },
+        {
+            "codigo": "84672",
+            "nombre": "Gold Dynamics Crema de Acción Intensiva para el Contorno de los Ojos 15 ml",
+            "costo": 212.28,
+            "precio": 425.0,
+            "stock": 0
+        },
+        {
+            "codigo": "67653",
+            "nombre": "Royal Jelly Crema Hidratante para el Contorno de Ojos 15 ml",
+            "costo": 207.64,
+            "precio": 415.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74359",
+            "nombre": "Revitalize Bálsamo Revitalizante para el Contorno de Ojos 15 ml",
+            "costo": 222.72,
+            "precio": 445.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74402",
+            "nombre": "Revitalize Gel Facial Limpiador 125 ml",
+            "costo": 194.3,
+            "precio": 389.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74403",
+            "nombre": "Revitalize Protector Solar Facial Fluido Amplio Espectro FPS 50 Protección Alta 50 ml",
+            "costo": 199.52,
+            "precio": 399.0,
+            "stock": 0
+        },
+        {
+            "codigo": "66113",
+            "nombre": "Gold Dynamics Gel Facial Humectante con Esencia de Oro 30 ml",
+            "costo": 344.52,
+            "precio": 689.0,
+            "stock": 0
+        },
+        {
+            "codigo": "89586",
+            "nombre": "Gold Dynamics Crema Facial Humectante con Amplio Espectro FPS 15 / 50 ml",
+            "costo": 329.44,
+            "precio": 659.0,
+            "stock": 0
+        },
+        {
+            "codigo": "89532",
+            "nombre": "Gold Dynamics Crema Facial Humectante Reafirmante de Noche 50 ml",
+            "costo": 329.44,
+            "precio": 659.0,
+            "stock": 0
+        },
+        {
+            "codigo": "67652",
+            "nombre": "Royal Jelly Suero Facial Hidratante 30 ml",
+            "costo": 274.92,
+            "precio": 550.0,
+            "stock": 0
+        },
+        {
+            "codigo": "67560",
+            "nombre": "Royal Jelly Crema Facial Hidratante 50 ml",
+            "costo": 160.08,
+            "precio": 320.0,
+            "stock": 0
+        },
+        {
+            "codigo": "78905",
+            "nombre": "Rose Gold Agua Micelar 5 en 1 / 200 ml",
+            "costo": 190.24,
+            "precio": 380.0,
+            "stock": 0
+        },
+        {
+            "codigo": "78904",
+            "nombre": "Rose Gold Crema Facial Hidratante 50 ml",
+            "costo": 160.08,
+            "precio": 320.0,
+            "stock": 0
+        },
+        {
+            "codigo": "73215",
+            "nombre": "Biolab Limpiador Facial Hidratante 125 ml",
+            "costo": 184.44,
+            "precio": 369.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68869",
+            "nombre": "Biolab Protector Solar Facial Fluido Amplio Espectro FPS 50+ Protección Muy Alta 40 ml",
+            "costo": 202.42,
+            "precio": 405.0,
+            "stock": 0
+        },
+        {
+            "codigo": "73104",
+            "nombre": "Biolab Mascarilla Efecto Peeling 50 ml",
+            "costo": 222.72,
+            "precio": 445.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74522",
+            "nombre": "Biolab Suero Facial Concentrado para Elasticidad 30 ml",
+            "costo": 329.44,
+            "precio": 659.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74521",
+            "nombre": "Biolab Suero Facial Concentrado Efecto Reafirmante 30 ml",
+            "costo": 329.44,
+            "precio": 659.0,
+            "stock": 0
+        },
+        {
+            "codigo": "73105",
+            "nombre": "Biolab Suero Facial Alisador 30 ml",
+            "costo": 324.8,
+            "precio": 650.0,
+            "stock": 0
+        },
+        {
+            "codigo": "55449",
+            "nombre": "Royal Men Gel de Limpieza 125 ml",
+            "costo": 114.84,
+            "precio": 230.0,
+            "stock": 0
+        },
+        {
+            "codigo": "37849",
+            "nombre": "Royal Men Loción Facial para Después de Afeitar 200 ml",
+            "costo": 120.06,
+            "precio": 240.0,
+            "stock": 0
+        },
+        {
+            "codigo": "55450",
+            "nombre": "Royal Men Crema Facial Humectante 3 en 1 Amplio Espectro FPS 20 / 75 ml",
+            "costo": 187.34,
+            "precio": 375.0,
+            "stock": 0
+        },
+        {
+            "codigo": "9005",
+            "nombre": "Royal Boost Toallitas Limpiadoras 30 piezas",
+            "costo": 74.82,
+            "precio": 150.0,
+            "stock": 0
+        },
+        {
+            "codigo": "57038",
+            "nombre": "Royal Boost Limpiador en Gel 125 ml",
+            "costo": 99.76,
+            "precio": 200.0,
+            "stock": 0
+        },
+        {
+            "codigo": "8973",
+            "nombre": "Royal Boost Mascarilla de Arcilla 50 ml",
+            "costo": 120.06,
+            "precio": 240.0,
+            "stock": 0
+        },
+        {
+            "codigo": "8978",
+            "nombre": "Royal Boost Crema Humectante Control de Brillo 50 ml",
+            "costo": 107.3,
+            "precio": 215.0,
+            "stock": 0
+        },
+        {
+            "codigo": "43034",
+            "nombre": "Royal Clear Smart Espuma Facial Limpiadora Clarificante 125 ml",
+            "costo": 147.32,
+            "precio": 295.0,
+            "stock": 0
+        },
+        {
+            "codigo": "43028",
+            "nombre": "Royal Clear Smart Tónico Facial Clarificante 200 ml",
+            "costo": 137.46,
+            "precio": 275.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56590",
+            "nombre": "Royal Clear Smart Exfoliante con Carbón para Imperfecciones",
+            "costo": 137.46,
+            "precio": 275.0,
+            "stock": 0
+        },
+        {
+            "codigo": "43026",
+            "nombre": "Royal Clear Smart Gel Facial Especializado para Manchas 15 ml",
+            "costo": 99.76,
+            "precio": 200.0,
+            "stock": 0
+        },
+        {
+            "codigo": "22217",
+            "nombre": "SET PIEL SIN BROTES",
+            "costo": 229.1,
+            "precio": 459.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51996",
+            "nombre": "JAFRA Color Passion Rubor en Crema Flamingo Rush 5 g",
+            "costo": 127.6,
+            "precio": 255.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51993",
+            "nombre": "JAFRA Color Passion Rubor en Crema Berry Lust 5 g",
+            "costo": 127.6,
+            "precio": 255.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51997",
+            "nombre": "JAFRA Color Passion Rubor en Crema Passion Pink 5 g",
+            "costo": 127.6,
+            "precio": 255.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51995",
+            "nombre": "JAFRA Color Passion Rubor en Crema Coral Heat 5 g",
+            "costo": 127.6,
+            "precio": 255.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51980",
+            "nombre": "JAFRA Color Passion Supremematte Polvo Compacto Mate Tono 122 / 7 g",
+            "costo": 184.44,
+            "precio": 369.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51986",
+            "nombre": "JAFRA Color Passion Supremematte Polvo Compacto Mate Tono 140 / 7 g",
+            "costo": 184.44,
+            "precio": 369.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51987",
+            "nombre": "JAFRA Color Passion Supremematte Polvo Compacto Mate Tono 230 / 7 g",
+            "costo": 184.44,
+            "precio": 369.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51988",
+            "nombre": "JAFRA Color Passion Supremematte Polvo Compacto Mate Tono 242 / 7 g",
+            "costo": 184.44,
+            "precio": 369.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51989",
+            "nombre": "JAFRA Color Passion Supremematte Polvo Compacto Mate Tono 331 / 7 g",
+            "costo": 184.44,
+            "precio": 369.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51990",
+            "nombre": "JAFRA Color Passion Supremematte Polvo Compacto Mate Tono 341 / 7 g",
+            "costo": 184.44,
+            "precio": 369.0,
+            "stock": 0
+        },
+        {
+            "codigo": "67881",
+            "nombre": "JAFRA Color Passion Cuarteto de Sombras para Ojos Amethyst 3.6 g",
+            "costo": 192.56,
+            "precio": 385.0,
+            "stock": 0
+        },
+        {
+            "codigo": "67882",
+            "nombre": "JAFRA Color Passion Cuarteto de Sombras para Ojos Topacio 3.6 g",
+            "costo": 192.56,
+            "precio": 385.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68789",
+            "nombre": "JAFRA Color Passion Cuarteto de Sombras para Ojos Aquamarine 3.6 g",
+            "costo": 192.56,
+            "precio": 385.0,
+            "stock": 0
+        },
+        {
+            "codigo": "79721",
+            "nombre": "Set de Brochas para Sombras",
+            "costo": 59.74,
+            "precio": 119.0,
+            "stock": 0
+        },
+        {
+            "codigo": "79238",
+            "nombre": "JAFRA Color Passion Delineador para Ojos Silver 1 g",
+            "costo": 45.24,
+            "precio": 90.0,
+            "stock": 0
+        },
+        {
+            "codigo": "79236",
+            "nombre": "JAFRA Color Passion Delineador para Ojos Bronze 1 g",
+            "costo": 45.24,
+            "precio": 90.0,
+            "stock": 0
+        },
+        {
+            "codigo": "79239",
+            "nombre": "JAFRA Color Passion Delineador para Ojos Pearl 1 g",
+            "costo": 45.24,
+            "precio": 90.0,
+            "stock": 0
+        },
+        {
+            "codigo": "79235",
+            "nombre": "JAFRA Color Passion Delineador para Ojos Metallic Blue 1 g",
+            "costo": 45.24,
+            "precio": 90.0,
+            "stock": 0
+        },
+        {
+            "codigo": "79237",
+            "nombre": "JAFRA Color Passion Delineador para Ojos Espresso 1 g",
+            "costo": 45.24,
+            "precio": 90.0,
+            "stock": 0
+        },
+        {
+            "codigo": "79234",
+            "nombre": "JAFRA Color Passion Delineador para Ojos Black 1 g",
+            "costo": 45.24,
+            "precio": 90.0,
+            "stock": 0
+        },
+        {
+            "codigo": "79715",
+            "nombre": "Sacapuntas",
+            "costo": 24.36,
+            "precio": 49.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68895",
+            "nombre": "JAFRA Color Passion Supremematte Labial en Barra con Color Intenso Mate Smooth Caramel 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68893",
+            "nombre": "JAFRA Color Passion Supremematte Labial en Barra con Color Intenso Mate Crimson Satin 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68900",
+            "nombre": "JAFRA Color Passion Supremematte Labial en Barra con Color Intenso Mate Plush Rosewood 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68896",
+            "nombre": "JAFRA Color Passion Supremematte Labial en Barra con Color Intenso Mate Toffee Silk 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68897",
+            "nombre": "JAFRA Color Passion Supremematte Labial en Barra con Color Intenso Mate Velour Wine 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68899",
+            "nombre": "JAFRA Color Passion Supremematte Labial en Barra con Color Intenso Mate Velvet Berry 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68901",
+            "nombre": "JAFRA Color Passion Supremematte Labial en Barra con Color Intenso Mate Satin Sienna 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68898",
+            "nombre": "JAFRA Color Passion Supremematte Labial en Barra con Color Intenso Mate Mellow Raspberry 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68894",
+            "nombre": "JAFRA Color Passion Supremematte Labial en Barra con Color Intenso Mate Silky Desert 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68902",
+            "nombre": "JAFRA Color Passion Supremematte Labial en Barra con Color Intenso Mate Marrakesh Bliss 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51979",
+            "nombre": "JAFRA Color Passion Supremematte Labial en Barra con Color Intenso Mate Spiced Matte 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51978",
+            "nombre": "JAFRA Color Passion Supremematte Labial en Barra con Color Intenso Mate Velvet Nude 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51976",
+            "nombre": "JAFRA Color Passion Labial en Barra Scarlet Muse 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "51977",
+            "nombre": "JAFRA Color Passion Labial en Barra Merlot Radiance 4 g",
+            "costo": 84.68,
+            "precio": 169.0,
+            "stock": 0
+        },
+        {
+            "codigo": "66520",
+            "nombre": "JAFRA Color Passion Tinta para Labios Coconut 3 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "66515",
+            "nombre": "JAFRA Color Passion Tinta para Labios Grape 3 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "66558",
+            "nombre": "JAFRA Color Passion Tinta para Labios Cherry 3 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "66518",
+            "nombre": "JAFRA Color Passion Tinta para Labios Berries 3 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "66516",
+            "nombre": "JAFRA Color Passion Tinta para Labios Peachy 3 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "66514",
+            "nombre": "JAFRA Color Passion Tinta para Labios Tangerine 3 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "66517",
+            "nombre": "JAFRA Color Passion Tinta para Labios Strawberry 3 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "66519",
+            "nombre": "JAFRA Color Passion Tinta para Labios Acai 3 ml TONO DEL MES",
+            "costo": 82.36,
+            "precio": 165.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74659",
+            "nombre": "Cosmetiquera Kiss",
+            "costo": 145.0,
+            "precio": 290.0,
+            "stock": 0
+        },
+        {
+            "codigo": "34025",
+            "nombre": "Maquillaje Facial Radiante Amplio Espectro FPS 20 Nude L4 / 30 ml",
+            "costo": 267.38,
+            "precio": 535.0,
+            "stock": 0
+        },
+        {
+            "codigo": "34024",
+            "nombre": "Maquillaje Facial Radiante Amplio Espectro FPS 20 Fair L2 / 30 ml",
+            "costo": 267.38,
+            "precio": 535.0,
+            "stock": 0
+        },
+        {
+            "codigo": "34026",
+            "nombre": "Maquillaje Facial Radiante Amplio Espectro FPS 20 Bare L6 / 30 ml",
+            "costo": 267.38,
+            "precio": 535.0,
+            "stock": 0
+        },
+        {
+            "codigo": "34028",
+            "nombre": "Maquillaje Facial Radiante Amplio Espectro FPS 20 Tawny M4 / 30 ml",
+            "costo": 267.38,
+            "precio": 535.0,
+            "stock": 0
+        },
+        {
+            "codigo": "34027",
+            "nombre": "Maquillaje Facial Radiante Amplio Espectro FPS 20 Natural M2 / 30 ml",
+            "costo": 267.38,
+            "precio": 535.0,
+            "stock": 0
+        },
+        {
+            "codigo": "34031",
+            "nombre": "Maquillaje Facial Radiante Amplio Espectro FPS 20 Spice D4 / 30 ml",
+            "costo": 267.38,
+            "precio": 535.0,
+            "stock": 0
+        },
+        {
+            "codigo": "34030",
+            "nombre": "Maquillaje Facial Radiante Amplio Espectro FPS 20 Bronze D2 / 30 ml",
+            "costo": 267.38,
+            "precio": 535.0,
+            "stock": 0
+        },
+        {
+            "codigo": "34029",
+            "nombre": "Maquillaje Facial Radiante Amplio Espectro FPS 20 Honey M6 / 30 ml",
+            "costo": 267.38,
+            "precio": 535.0,
+            "stock": 0
+        },
+        {
+            "codigo": "8998",
+            "nombre": "Lujoso Labial Regal Red 4 g",
+            "costo": 110.2,
+            "precio": 220.0,
+            "stock": 0
+        },
+        {
+            "codigo": "8994",
+            "nombre": "Lujoso Labial Regal Rose 4 g",
+            "costo": 110.2,
+            "precio": 220.0,
+            "stock": 0
+        },
+        {
+            "codigo": "8995",
+            "nombre": "Lujoso Labial Luxe Apricot 4 g",
+            "costo": 110.2,
+            "precio": 220.0,
+            "stock": 0
+        },
+        {
+            "codigo": "8990",
+            "nombre": "Lujoso Labial Coral Chic 4 g",
+            "costo": 110.2,
+            "precio": 220.0,
+            "stock": 0
+        },
+        {
+            "codigo": "8997",
+            "nombre": "Lujoso Labial Royal Ruby 4 g",
+            "costo": 110.2,
+            "precio": 220.0,
+            "stock": 0
+        },
+        {
+            "codigo": "8985",
+            "nombre": "Lujoso Labial Hot Toddy 4 g",
+            "costo": 110.2,
+            "precio": 220.0,
+            "stock": 0
+        },
+        {
+            "codigo": "8993",
+            "nombre": "Lujoso Labial Haute Berry 4 g",
+            "costo": 110.2,
+            "precio": 220.0,
+            "stock": 0
+        },
+        {
+            "codigo": "8992",
+            "nombre": "Lujoso Labial Gilded Bronze 4 g",
+            "costo": 110.2,
+            "precio": 220.0,
+            "stock": 0
+        },
+        {
+            "codigo": "8996",
+            "nombre": "Lujoso Labial Parisian Pink 4 g",
+            "costo": 110.2,
+            "precio": 220.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4708",
+            "nombre": "Labial Líquido Mate First Kiss 3.2 g",
+            "costo": 112.52,
+            "precio": 225.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4707",
+            "nombre": "Labial Líquido Mate Long Kiss 3.2 g",
+            "costo": 112.52,
+            "precio": 225.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4701",
+            "nombre": "Labial Líquido Mate True Kiss 3.2 g",
+            "costo": 112.52,
+            "precio": 225.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4704",
+            "nombre": "Labial Líquido Mate XO Kiss 3.2 g",
+            "costo": 112.52,
+            "precio": 225.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4705",
+            "nombre": "Labial Líquido Mate Flirty Kiss 3.2 g",
+            "costo": 112.52,
+            "precio": 225.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4703",
+            "nombre": "Labial Líquido Mate Divine Kiss 3.2 g",
+            "costo": 112.52,
+            "precio": 225.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4700",
+            "nombre": "Labial Líquido Mate Candy Kiss 3.2 g",
+            "costo": 112.52,
+            "precio": 225.0,
+            "stock": 0
+        },
+        {
+            "codigo": "4702",
+            "nombre": "Labial Líquido Mate Soft Kiss 3.2 g",
+            "costo": 112.52,
+            "precio": 225.0,
+            "stock": 0
+        },
+        {
+            "codigo": "8507",
+            "nombre": "Corrector Facial Luminoso 15 ml",
+            "costo": 49.3,
+            "precio": 99.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56526",
+            "nombre": "Tinta de Color Facial Multi-uso Rosewood 12 ml",
+            "costo": 149.64,
+            "precio": 299.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56525",
+            "nombre": "Tinta de Color Facial Multi-uso Peach Nectar 12 ml",
+            "costo": 149.64,
+            "precio": 299.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56527",
+            "nombre": "Tinta de Color Facial Multi-uso Crimson 12 ml",
+            "costo": 149.64,
+            "precio": 299.0,
+            "stock": 0
+        },
+        {
+            "codigo": "42438",
+            "nombre": "Rubor en Polvo Rose Oro 3.8 g",
+            "costo": 167.62,
+            "precio": 335.0,
+            "stock": 0
+        },
+        {
+            "codigo": "42440",
+            "nombre": "Rubor en Polvo Terracotta 3.8 g",
+            "costo": 167.62,
+            "precio": 335.0,
+            "stock": 0
+        },
+        {
+            "codigo": "42435",
+            "nombre": "Rubor en Polvo Durazno 3.8 g",
+            "costo": 167.62,
+            "precio": 335.0,
+            "stock": 0
+        },
+        {
+            "codigo": "42434",
+            "nombre": "Rubor en Polvo Bronze 3.8 g",
+            "costo": 167.62,
+            "precio": 335.0,
+            "stock": 0
+        },
+        {
+            "codigo": "42436",
+            "nombre": "Rubor en Polvo Captivate 3.8 g",
+            "costo": 167.62,
+            "precio": 335.0,
+            "stock": 0
+        },
+        {
+            "codigo": "58543",
+            "nombre": "Fijador de Maquillaje para el Rostro 70 ml",
+            "costo": 129.92,
+            "precio": 260.0,
+            "stock": 0
+        },
+        {
+            "codigo": "67782",
+            "nombre": "Brocha para Rubor",
+            "costo": 49.3,
+            "precio": 99.0,
+            "stock": 0
+        },
+        {
+            "codigo": "38533",
+            "nombre": "Dúo para Cejas en Polvo Dark Blonde 2 g",
+            "costo": 142.68,
+            "precio": 285.0,
+            "stock": 0
+        },
+        {
+            "codigo": "38531",
+            "nombre": "Dúo para Cejas en Polvo Cool Soft Black 2 g",
+            "costo": 142.68,
+            "precio": 285.0,
+            "stock": 0
+        },
+        {
+            "codigo": "38534",
+            "nombre": "Micro Delineador para Cejas Warm Brunette 0.045 g",
+            "costo": 80.04,
+            "precio": 160.0,
+            "stock": 0
+        },
+        {
+            "codigo": "38535",
+            "nombre": "Micro Delineador para Cejas Cool Soft Black 0.045 g",
+            "costo": 80.04,
+            "precio": 160.0,
+            "stock": 0
+        },
+        {
+            "codigo": "38536",
+            "nombre": "Micro Delineador para Cejas Cool Brunette 0.045 g",
+            "costo": 80.04,
+            "precio": 160.0,
+            "stock": 0
+        },
+        {
+            "codigo": "38537",
+            "nombre": "Micro Delineador para Cejas Dark Blonde 0.045 g",
+            "costo": 80.04,
+            "precio": 160.0,
+            "stock": 0
+        },
+        {
+            "codigo": "38017",
+            "nombre": "Gel para Cejas Voluminizador Dark Blonde 4 g",
+            "costo": 137.46,
+            "precio": 275.0,
+            "stock": 0
+        },
+        {
+            "codigo": "38018",
+            "nombre": "Gel para Cejas Voluminizador Brunette 4 g",
+            "costo": 137.46,
+            "precio": 275.0,
+            "stock": 0
+        },
+        {
+            "codigo": "38016",
+            "nombre": "Gel para Cejas Voluminizador Soft Black 4 g",
+            "costo": 137.46,
+            "precio": 275.0,
+            "stock": 0
+        },
+        {
+            "codigo": "38019",
+            "nombre": "Gel para Cejas Voluminizador Universal Clear 4 g",
+            "costo": 137.46,
+            "precio": 275.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56068",
+            "nombre": "Delineador Retráctil para Ojos Jet Black 0.28 g",
+            "costo": 49.3,
+            "precio": 99.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56524",
+            "nombre": "Base Protectora UV para Esmalte de Gel Acabado Brillante 12 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "31106",
+            "nombre": "Removedor de Esmalte para Uñas con Acondicionador 120 ml",
+            "costo": 95.12,
+            "precio": 190.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56420",
+            "nombre": "Esmalte de Gel para Uñas Acabado Brillante Wild Orchid 12 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56476",
+            "nombre": "Esmalte de Gel para Uñas Acabado Brillante Bubble Gum Pink 12 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56419",
+            "nombre": "Esmalte de Gel para Uñas Acabado Brillante Raisin Rage 12 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56412",
+            "nombre": "Esmalte de Gel para Uñas Acabado Brillante Celebrity Red 12 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56474",
+            "nombre": "Esmalte de Gel para Uñas Acabado Brillante Pitch Black 12 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56473",
+            "nombre": "Esmalte de Gel para Uñas Acabado Brillante Malibu Pink 12 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56472",
+            "nombre": "Esmalte de Gel para Uñas Acabado Brillante Pink Diamond 12 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56417",
+            "nombre": "Esmalte de Gel para Uñas Acabado Brillante Extreme Teal 12 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56471",
+            "nombre": "Esmalte de Gel para Uñas Acabado Brillante Candy Apple Red 12 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56413",
+            "nombre": "Esmalte de Gel para Uñas Acabado Brillante Electric Blue 12 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56418",
+            "nombre": "Esmalte de Gel para Uñas Acabado Brillante Raging Raspberry 12 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56057",
+            "nombre": "Esmalte de Gel para Uñas Acabado Brillante Tokyo Teal 12 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "56475",
+            "nombre": "Esmalte de Gel para Uñas Acabado Brillante White Out 12 ml",
+            "costo": 67.28,
+            "precio": 135.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68770",
+            "nombre": "JAFRA Color Glow Labial en Barra Fig Bloom 3.6 g",
+            "costo": 44.66,
+            "precio": 89.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68768",
+            "nombre": "JAFRA Color Glow Labial en Barra Maple Glow 3.6 g",
+            "costo": 44.66,
+            "precio": 89.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68823",
+            "nombre": "JAFRA Color Glow Labial en Barra Juicy Plum 3.6 g",
+            "costo": 44.66,
+            "precio": 89.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68825",
+            "nombre": "JAFRA Color Glow Labial en Barra Sparkling Petal 3.6 g",
+            "costo": 44.66,
+            "precio": 89.0,
+            "stock": 0
+        },
+        {
+            "codigo": "73121",
+            "nombre": "JAFRA Color Glow Labial en Barra Fiusha Flare 3.6 g",
+            "costo": 44.66,
+            "precio": 89.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68824",
+            "nombre": "JAFRA Color Glow Labial en Barra Scarlet Light 3.6 g",
+            "costo": 44.66,
+            "precio": 89.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68822",
+            "nombre": "JAFRA Color Glow Labial en Barra Berry Bright 3.6 g",
+            "costo": 44.66,
+            "precio": 89.0,
+            "stock": 0
+        },
+        {
+            "codigo": "73122",
+            "nombre": "JAFRA Color Glow Labial en Barra Citrus Glint 3.6 g",
+            "costo": 44.66,
+            "precio": 89.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68765",
+            "nombre": "JAFRA Color Glow Labial en Barra Sunny Peach 3.6 g",
+            "costo": 44.66,
+            "precio": 89.0,
+            "stock": 0
+        },
+        {
+            "codigo": "68821",
+            "nombre": "JAFRA Color Glow Labial en Barra Radiant Fucsia 3.6 g",
+            "costo": 44.66,
+            "precio": 89.0,
+            "stock": 0
+        },
+        {
+            "codigo": "73123",
+            "nombre": "JAFRA Color Glow Labial en Barra Violet Shine 3.6 g",
+            "costo": 44.66,
+            "precio": 89.0,
+            "stock": 0
+        },
+        {
+            "codigo": "79255",
+            "nombre": "JAFRA Color Glow Máscara para Pestañas Black 11 g",
+            "costo": 74.24,
+            "precio": 148.0,
+            "stock": 0
+        },
+        {
+            "codigo": "42430",
+            "nombre": "Always Delineador Inkwell Líquido para Ojos Onyx 3 ml",
+            "costo": 64.96,
+            "precio": 130.0,
+            "stock": 0
+        },
+        {
+            "codigo": "42429",
+            "nombre": "Always Delineador Inkwell Líquido para Ojos Coffee 3 ml",
+            "costo": 64.96,
+            "precio": 130.0,
+            "stock": 0
+        },
+        {
+            "codigo": "33383",
+            "nombre": "Gel Desmaquillante para Ojos 30 ml",
+            "costo": 64.96,
+            "precio": 130.0,
+            "stock": 0
+        },
+        {
+            "codigo": "41971",
+            "nombre": "JAFRA Always 24HR Máscara para Pestañas Alargadora 8 g",
+            "costo": 197.2,
+            "precio": 394.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74033",
+            "nombre": "JAFRA Always 24HR Corrector de Larga Duración Tono 101 / 9 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74034",
+            "nombre": "JAFRA Always 24HR Corrector de Larga Duración Tono 142 / 9 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74030",
+            "nombre": "JAFRA Always 24HR Corrector de Larga Duración Tono 220 / 9 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74031",
+            "nombre": "JAFRA Always 24HR Corrector de Larga Duración Tono 240 / 9 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74032",
+            "nombre": "JAFRA Always 24HR Corrector de Larga Duración Tono 322 / 9 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74029",
+            "nombre": "JAFRA Always 24HR Corrector de Larga Duración Tono 352 / 9 ml",
+            "costo": 99.18,
+            "precio": 198.0,
+            "stock": 0
+        },
+        {
+            "codigo": "79726",
+            "nombre": "Set de Mini Esponjas",
+            "costo": 49.3,
+            "precio": 99.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74012",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 110 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74013",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 121 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74014",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 132 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74015",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 140 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74016",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 151 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74017",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 212 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74018",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 221 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74019",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 232 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74020",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 241 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74021",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 250 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74022",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 320 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74023",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 331 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74024",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 342 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74025",
+            "nombre": "JAFRA Always 24HR Maquillaje de Larga Duración Alta Cobertura Amplio Espectro FPS 15 Tono 351 / 30 g",
+            "costo": 139.2,
+            "precio": 278.0,
+            "stock": 0
+        },
+        {
+            "codigo": "20300",
+            "nombre": "JAFRA Always 24HR Labial Líquido de Larga Duración Desire 5 ml",
+            "costo": 145.0,
+            "precio": 290.0,
+            "stock": 0
+        },
+        {
+            "codigo": "20301",
+            "nombre": "JAFRA Always 24HR Labial Líquido de Larga Duración Serene 5 ml",
+            "costo": 145.0,
+            "precio": 290.0,
+            "stock": 0
+        },
+        {
+            "codigo": "20297",
+            "nombre": "JAFRA Always 24HR Labial Líquido de Larga Duración Mystic 5 ml",
+            "costo": 145.0,
+            "precio": 290.0,
+            "stock": 0
+        },
+        {
+            "codigo": "20309",
+            "nombre": "JAFRA Always 24HR Labial Líquido de Larga Duración Vixen 5 ml",
+            "costo": 145.0,
+            "precio": 290.0,
+            "stock": 0
+        },
+        {
+            "codigo": "73190",
+            "nombre": "JAFRA Always 24HR Labial Líquido de Larga Duración Dreamy 5 ml",
+            "costo": 145.0,
+            "precio": 290.0,
+            "stock": 0
+        },
+        {
+            "codigo": "73188",
+            "nombre": "JAFRA Always 24HR Labial Líquido de Larga Duración Youthful 5 ml",
+            "costo": 145.0,
+            "precio": 290.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74332",
+            "nombre": "JAFRA Always 24HR Labial Líquido de Larga Duración Empowered 5 ml",
+            "costo": 145.0,
+            "precio": 290.0,
+            "stock": 0
+        },
+        {
+            "codigo": "73189",
+            "nombre": "JAFRA Always 24HR Labial Líquido de Larga Duración Fearless 5 ml",
+            "costo": 145.0,
+            "precio": 290.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74331",
+            "nombre": "JAFRA Always 24HR Labial Líquido de Larga Duración Gentle 5 ml",
+            "costo": 145.0,
+            "precio": 290.0,
+            "stock": 0
+        },
+        {
+            "codigo": "74333",
+            "nombre": "JAFRA Always 24HR Labial Líquido de Larga Duración Rebellious 5 ml",
+            "costo": 145.0,
+            "precio": 290.0,
+            "stock": 0
+        }
+    ],
+    "clientes": [
+        {
+            "nombre": "María Pérez",
+            "telefono": "7751234567",
+            "saldo": 300.0
+        },
+        {
+            "nombre": "Laura Gómez",
+            "telefono": "7759876543",
+            "saldo": 1406.0
+        }
+    ],
+    "movimientos": [
+        {
+            "fecha": "20/12/2026 15:26",
+            "tipo": "Venta (Crédito (Fiado))",
+            "detalle": "1x Navigo Homme 100ml, 1x Royal Jelly Suero 30ml -> Laura Gómez",
+            "monto": 1406.0,
+            "ganancia": 703.0
+        }
+    ]
+}
