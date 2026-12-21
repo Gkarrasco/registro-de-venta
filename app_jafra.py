@@ -522,8 +522,15 @@ with tab_inventario:
     
     df_prod = pd.DataFrame(datos["productos"]) if datos["productos"] else pd.DataFrame(columns=["codigo", "nombre", "costo", "precio", "stock"])
     
-    # Ordenar alfabéticamente por Descripción ('nombre')
+    # Asegurar tipos de datos válidos desde la carga
     if not df_prod.empty:
+        df_prod["codigo"] = df_prod["codigo"].fillna("").astype(str)
+        df_prod["nombre"] = df_prod["nombre"].fillna("").astype(str)
+        df_prod["stock"] = pd.to_numeric(df_prod["stock"], errors="coerce").fillna(0).astype(int)
+        df_prod["costo"] = pd.to_numeric(df_prod["costo"], errors="coerce").fillna(0.0)
+        df_prod["precio"] = pd.to_numeric(df_prod["precio"], errors="coerce").fillna(0.0)
+        
+        # Ordenar alfabéticamente por Descripción ('nombre')
         df_prod = df_prod.sort_values(by="nombre", key=lambda col: col.astype(str).str.lower()).reset_index(drop=True)
     
     # Filtrar si hay texto en el buscador
@@ -547,16 +554,29 @@ with tab_inventario:
         column_config={
             "codigo": st.column_config.TextColumn("Código", required=True),
             "nombre": st.column_config.TextColumn("Descripción", required=True),
-            "stock": st.column_config.NumberColumn("Pzas", min_value=0, step=1),
-            "costo": st.column_config.NumberColumn("Costo ($)", min_value=0.0, format="$%.2f"),
-            "precio": st.column_config.NumberColumn("Precio Catálogo ($)", min_value=0.0, format="$%.2f")
+            "stock": st.column_config.NumberColumn("Pzas", min_value=0, step=1, default=0),
+            "costo": st.column_config.NumberColumn("Costo ($)", min_value=0.0, format="$%.2f", default=0.0),
+            "precio": st.column_config.NumberColumn("Precio Catálogo ($)", min_value=0.0, format="$%.2f", default=0.0)
         }
     )
     
     if st.button("💾 Guardar Cambios en Inventario", type="primary", use_container_width=True):
-        df_limpio = df_prod_editado.dropna(subset=["codigo", "nombre"])
+        # Eliminar filas sin código o descripción
+        df_limpio = df_prod_editado.dropna(subset=["codigo", "nombre"]).copy()
+        df_limpio = df_limpio[
+            (df_limpio["codigo"].astype(str).str.strip() != "") & 
+            (df_limpio["nombre"].astype(str).str.strip() != "")
+        ]
+        
+        # Limpiar textos y rellenar valores vacíos (NaN) antes de enviar a Supabase
+        df_limpio["codigo"] = df_limpio["codigo"].astype(str).str.strip()
+        df_limpio["nombre"] = df_limpio["nombre"].astype(str).str.strip()
+        df_limpio["stock"] = pd.to_numeric(df_limpio["stock"], errors="coerce").fillna(0).astype(int)
+        df_limpio["costo"] = pd.to_numeric(df_limpio["costo"], errors="coerce").fillna(0.0)
+        df_limpio["precio"] = pd.to_numeric(df_limpio["precio"], errors="coerce").fillna(0.0)
+
         if busqueda_inv:
-            editados_dict = {str(row["codigo"]).strip(): row.to_dict() for _, row in df_limpio.iterrows()}
+            editados_dict = {row["codigo"]: row.to_dict() for _, row in df_limpio.iterrows()}
             for i, p in enumerate(datos["productos"]):
                 cod = str(p["codigo"]).strip()
                 if cod in editados_dict:
@@ -570,7 +590,6 @@ with tab_inventario:
         guardar_datos(ARCHIVO_DATOS, datos)
         st.success("¡Inventario actualizado y ordenado por descripción!")
         st.rerun()
-
 
     st.divider()
     with st.expander("📂 Carga Masiva desde Excel / CSV"):
@@ -621,6 +640,7 @@ with tab_inventario:
                         st.rerun()
             except Exception as e:
                 st.error(f"Error al leer el archivo: {e}")
+
 
 # 4. PESTAÑA DE CLIENTES
 with tab_clientes:
