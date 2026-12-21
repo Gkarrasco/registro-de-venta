@@ -1,10 +1,9 @@
 import streamlit as st
 import pandas as pd
-import json
-import os
 import hashlib
 import urllib.parse
 from datetime import datetime
+from supabase import create_client
 
 
 st.set_page_config(page_title="Mi Punto de Venta", layout="centered")
@@ -32,6 +31,15 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
+# --- CONEXIÓN A SUPABASE ---
+@st.cache_resource
+def init_supabase():
+    url = st.secrets["SUPABASE_URL"]
+    key = st.secrets["SUPABASE_KEY"]
+    return create_client(url, key)
+
+supabase = init_supabase()
+
 # --- CREDENCIALES DEL SUPERADMIN ---
 SUPERADMIN_USER = "admin"
 SUPERADMIN_PASS = "admin123"
@@ -42,14 +50,14 @@ def encriptar_pass(password):
     return hashlib.sha256(password.encode()).hexdigest()
 
 def cargar_usuarios():
-    if os.path.exists(ARCHIVO_USUARIOS):
-        with open(ARCHIVO_USUARIOS, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return {}
+    res = supabase.table("archivos_jafra").select("contenido").eq("nombre_archivo", ARCHIVO_USUARIOS).execute()
+    return res.data[0]["contenido"] if res.data else {}
 
 def guardar_usuarios(usuarios):
-    with open(ARCHIVO_USUARIOS, "w", encoding="utf-8") as f:
-        json.dump(usuarios, f, indent=4, ensure_ascii=False)
+    supabase.table("archivos_jafra").upsert({
+        "nombre_archivo": ARCHIVO_USUARIOS,
+        "contenido": usuarios
+    }, on_conflict="nombre_archivo").execute()
 
 
 # --- FUNCIONES DE BASE DE DATOS POR USUARIO ---
@@ -73,15 +81,14 @@ def estructura_base(precargar=True):
     return {"productos": [], "clientes": [], "movimientos": []}
 
 def cargar_datos(archivo):
-    if os.path.exists(archivo):
-        with open(archivo, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return None
+    res = supabase.table("archivos_jafra").select("contenido").eq("nombre_archivo", archivo).execute()
+    return res.data[0]["contenido"] if res.data else None
 
 def guardar_datos(archivo, datos):
-    with open(archivo, "w", encoding="utf-8") as f:
-        json.dump(datos, f, indent=4, ensure_ascii=False)
-
+    supabase.table("archivos_jafra").upsert({
+        "nombre_archivo": archivo,
+        "contenido": datos
+    }, on_conflict="nombre_archivo").execute()
 
 # --- PANTALLA DE LOGIN ---
 if "usuario_actual" not in st.session_state:
@@ -209,8 +216,7 @@ if st.session_state["es_superadmin"]:
                 st.write("")
                 if st.button("❌ Eliminar Cuenta", type="primary", use_container_width=True):
                     arch_u = obtener_archivo_usuario(user_editar)
-                    if os.path.exists(arch_u):
-                        os.remove(arch_u)
+                    supabase.table("archivos_jafra").delete().eq("nombre_archivo", arch_u).execute()
                     del usuarios[user_editar]
                     guardar_usuarios(usuarios)
                     st.success(f"Cuenta '{user_editar}' eliminada.")

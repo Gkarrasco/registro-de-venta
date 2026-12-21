@@ -1,0 +1,3 @@
+.streamlit/secrets.toml
+subir_json.py
+__pycache__/
