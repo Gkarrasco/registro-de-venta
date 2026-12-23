@@ -41,8 +41,8 @@ def init_supabase():
 supabase = init_supabase()
 
 # --- CREDENCIALES DEL SUPERADMIN Y CATÁLOGO MAESTRO ---
-SUPERADMIN_USER = "admin"
-SUPERADMIN_PASS = "admin123"
+SUPERADMIN_USER = "Sistemas"
+SUPERADMIN_PASS = "Sistemask4r"
 USUARIO_CATALOGO_MAESTRO = "13006492"
 
 
