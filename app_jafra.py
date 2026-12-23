@@ -522,15 +522,8 @@ with tab_inventario:
     
     df_prod = pd.DataFrame(datos["productos"]) if datos["productos"] else pd.DataFrame(columns=["codigo", "nombre", "costo", "precio", "stock"])
     
-    # Asegurar tipos de datos válidos desde la carga
+    # Ordenar alfabéticamente por Descripción ('nombre')
     if not df_prod.empty:
-        df_prod["codigo"] = df_prod["codigo"].fillna("").astype(str)
-        df_prod["nombre"] = df_prod["nombre"].fillna("").astype(str)
-        df_prod["stock"] = pd.to_numeric(df_prod["stock"], errors="coerce").fillna(0).astype(int)
-        df_prod["costo"] = pd.to_numeric(df_prod["costo"], errors="coerce").fillna(0.0)
-        df_prod["precio"] = pd.to_numeric(df_prod["precio"], errors="coerce").fillna(0.0)
-        
-        # Ordenar alfabéticamente por Descripción ('nombre')
         df_prod = df_prod.sort_values(by="nombre", key=lambda col: col.astype(str).str.lower()).reset_index(drop=True)
     
     # Filtrar si hay texto en el buscador
@@ -554,29 +547,16 @@ with tab_inventario:
         column_config={
             "codigo": st.column_config.TextColumn("Código", required=True),
             "nombre": st.column_config.TextColumn("Descripción", required=True),
-            "stock": st.column_config.NumberColumn("Pzas", min_value=0, step=1, default=0),
-            "costo": st.column_config.NumberColumn("Costo ($)", min_value=0.0, format="$%.2f", default=0.0),
-            "precio": st.column_config.NumberColumn("Precio Catálogo ($)", min_value=0.0, format="$%.2f", default=0.0)
+            "stock": st.column_config.NumberColumn("Pzas", min_value=0, step=1),
+            "costo": st.column_config.NumberColumn("Costo ($)", min_value=0.0, format="$%.2f"),
+            "precio": st.column_config.NumberColumn("Precio Catálogo ($)", min_value=0.0, format="$%.2f")
         }
     )
     
     if st.button("💾 Guardar Cambios en Inventario", type="primary", use_container_width=True):
-        # Eliminar filas sin código o descripción
-        df_limpio = df_prod_editado.dropna(subset=["codigo", "nombre"]).copy()
-        df_limpio = df_limpio[
-            (df_limpio["codigo"].astype(str).str.strip() != "") & 
-            (df_limpio["nombre"].astype(str).str.strip() != "")
-        ]
-        
-        # Limpiar textos y rellenar valores vacíos (NaN) antes de enviar a Supabase
-        df_limpio["codigo"] = df_limpio["codigo"].astype(str).str.strip()
-        df_limpio["nombre"] = df_limpio["nombre"].astype(str).str.strip()
-        df_limpio["stock"] = pd.to_numeric(df_limpio["stock"], errors="coerce").fillna(0).astype(int)
-        df_limpio["costo"] = pd.to_numeric(df_limpio["costo"], errors="coerce").fillna(0.0)
-        df_limpio["precio"] = pd.to_numeric(df_limpio["precio"], errors="coerce").fillna(0.0)
-
+        df_limpio = df_prod_editado.dropna(subset=["codigo", "nombre"])
         if busqueda_inv:
-            editados_dict = {row["codigo"]: row.to_dict() for _, row in df_limpio.iterrows()}
+            editados_dict = {str(row["codigo"]).strip(): row.to_dict() for _, row in df_limpio.iterrows()}
             for i, p in enumerate(datos["productos"]):
                 cod = str(p["codigo"]).strip()
                 if cod in editados_dict:
@@ -591,15 +571,35 @@ with tab_inventario:
         st.success("¡Inventario actualizado y ordenado por descripción!")
         st.rerun()
 
+
     st.divider()
-    with st.expander("📂 Carga Masiva desde Excel / CSV"):
-        st.markdown("1. Descarga la plantilla, llénala con tus productos y súbela aquí:")
+    with st.expander("📂 Carga Masiva y Respaldo de Catálogo (Excel / CSV)"):
+        # --- NUEVA OPCIÓN: DESCARGAR CATÁLOGO ACTUAL ---
+        st.markdown("#### 📤 Descargar mi catálogo actual")
+        if datos["productos"]:
+            df_exportar = pd.DataFrame(datos["productos"])[["codigo", "nombre", "costo", "precio", "stock"]]
+            df_exportar = df_exportar.sort_values(by="nombre", key=lambda col: col.astype(str).str.lower())
+            csv_catalogo_actual = df_exportar.to_csv(index=False).encode("utf-8-sig")
+            st.download_button(
+                label=f"📥 Descargar Mi Catálogo Actual ({len(df_exportar)} productos)",
+                data=csv_catalogo_actual,
+                file_name=f"catalogo_{usuario}_{datetime.now().strftime('%Y%m%d')}.csv",
+                mime="text/csv",
+                use_container_width=True
+            )
+        else:
+            st.info("Tu inventario está vacío, aún no hay catálogo para descargar.")
+
+        st.divider()
+        # --- CARGA MASIVA EXISTENTE ---
+        st.markdown("#### 📥 Subir productos desde archivo")
+        st.markdown("1. Descarga la plantilla vacía si vas a capturar desde cero:")
         df_plantilla = pd.DataFrame([
             {"codigo": "10103", "nombre": "Double Nature Sexy 50ml", "costo": 195.0, "precio": 390.0, "stock": 4},
             {"codigo": "30301", "nombre": "Royal Almond Aceite 475ml", "costo": 463.0, "precio": 926.0, "stock": 2}
         ])
         csv_ejemplo = df_plantilla.to_csv(index=False).encode("utf-8-sig")
-        st.download_button("⬇️ Descargar Plantilla CSV", data=csv_ejemplo, file_name="plantilla_catalogo_jafra.csv", mime="text/csv", use_container_width=True)
+        st.download_button("⬇️ Descargar Plantilla Vacía CSV", data=csv_ejemplo, file_name="plantilla_catalogo_jafra.csv", mime="text/csv", use_container_width=True)
         
         st.markdown("2. Sube tu archivo completado:")
         archivo_subido = st.file_uploader("Selecciona tu archivo (.csv o .xlsx)", type=["csv", "xlsx"])
@@ -644,116 +644,28 @@ with tab_inventario:
 
 # 4. PESTAÑA DE CLIENTES
 with tab_clientes:
-    st.subheader("👥 Directorio de Clientes")
-
-    # 1. FORMULARIO RÁPIDO PARA AGREGAR CLIENTE NUEVO
-    with st.expander("➕ Registrar Nuevo Cliente", expanded=False):
-        with st.form("form_nuevo_cliente", clear_on_submit=True):
-            c_nom, c_tel, c_sal = st.columns([2, 1.5, 1])
-            nuevo_nombre = c_nom.text_input("Nombre Completo *").strip()
-            nuevo_tel = c_tel.text_input("Teléfono (WhatsApp)").strip()
-            nuevo_saldo = c_sal.number_input("Saldo Inicial ($)", min_value=0.0, value=0.0, step=50.0)
-
-            if st.form_submit_button("✅ Guardar Cliente", type="primary", use_container_width=True):
-                if not nuevo_nombre:
-                    st.warning("El nombre del cliente es obligatorio.")
-                elif any(c["nombre"].strip().lower() == nuevo_nombre.lower() for c in datos["clientes"]):
-                    st.error("Ya existe un cliente registrado con ese nombre.")
-                else:
-                    datos["clientes"].append({
-                        "nombre": nuevo_nombre,
-                        "telefono": nuevo_tel,
-                        "saldo": float(nuevo_saldo)
-                    })
-                    datos["clientes"] = sorted(datos["clientes"], key=lambda x: x["nombre"].lower())
-                    guardar_datos(ARCHIVO_DATOS, datos)
-                    st.success(f"¡Cliente '{nuevo_nombre}' agregado!")
-                    st.rerun()
-
-    # 2. TABLA EDITABLE DE CLIENTES EXISTENTES
-    if not datos["clientes"]:
-        st.info("Aún no tienes clientes registrados.")
-    else:
-        st.caption("Haz doble clic en cualquier celda para editar y luego presiona **Guardar Cambios**.")
-        df_cli = pd.DataFrame(datos["clientes"])
-        
-        if "telefono" not in df_cli.columns:
-            df_cli["telefono"] = ""
-        if "saldo" not in df_cli.columns:
-            df_cli["saldo"] = 0.0
-            
-        df_cli["telefono"] = df_cli["telefono"].fillna("").astype(str)
-        df_cli["saldo"] = pd.to_numeric(df_cli["saldo"], errors="coerce").fillna(0.0)
-        df_cli = df_cli.sort_values(by="nombre", key=lambda col: col.astype(str).str.lower()).reset_index(drop=True)
-
-        df_cli_editado = st.data_editor(
-            df_cli,
-            num_rows="fixed",
-            use_container_width=True,
-            hide_index=True,
-            key="editor_clientes",
-            column_config={
-                "nombre": st.column_config.TextColumn("Nombre Completo", required=True),
-                "telefono": st.column_config.TextColumn("Teléfono (WhatsApp)", default=""),
-                "saldo": st.column_config.NumberColumn("Saldo Pendiente ($)", min_value=0.0, format="$%.2f", default=0.0)
-            }
-        )
-
-        if st.button("💾 Guardar Cambios Editados", type="primary", use_container_width=True):
-            df_cli_limpio = df_cli_editado.dropna(subset=["nombre"]).copy()
-            df_cli_limpio = df_cli_limpio[df_cli_limpio["nombre"].astype(str).str.strip() != ""]
-            
-            df_cli_limpio["nombre"] = df_cli_limpio["nombre"].astype(str).str.strip()
-            df_cli_limpio["telefono"] = df_cli_limpio["telefono"].fillna("").astype(str).str.strip()
-            df_cli_limpio["saldo"] = pd.to_numeric(df_cli_limpio["saldo"], errors="coerce").fillna(0.0)
-            
-            datos["clientes"] = sorted(df_cli_limpio.to_dict(orient="records"), key=lambda x: x["nombre"].lower())
-            guardar_datos(ARCHIVO_DATOS, datos)
-            st.success("¡Cambios guardados correctamente!")
-            st.rerun()
-
-        st.divider()
-
-        # 3. SECCIÓN PARA EDITAR POR FORMULARIO O ELIMINAR CLIENTE (MUY CÓMODO EN CELULAR)
-        with st.expander("✏️ Editar o Eliminar un Cliente Específico"):
-            nombres_clientes = [c["nombre"] for c in datos["clientes"]]
-            cliente_sel_gestion = st.selectbox("Selecciona el cliente:", nombres_clientes, key="sel_gestion_cli")
-            
-            idx_cli = next((i for i, c in enumerate(datos["clientes"]) if c["nombre"] == cliente_sel_gestion), None)
-            
-            if idx_cli is not None:
-                cli_actual = datos["clientes"][idx_cli]
-                
-                with st.form("form_editar_individual"):
-                    ed_nombre = st.text_input("Nombre", value=cli_actual["nombre"]).strip()
-                    ed_tel = st.text_input("Teléfono (WhatsApp)", value=str(cli_actual.get("telefono", ""))).strip()
-                    ed_saldo = st.number_input("Saldo Pendiente ($)", min_value=0.0, value=float(cli_actual.get("saldo", 0.0)), step=50.0)
-                    
-                    if st.form_submit_button("🔄 Actualizar Datos del Cliente", use_container_width=True):
-                        if not ed_nombre:
-                            st.warning("El nombre no puede quedar vacío.")
-                        else:
-                            datos["clientes"][idx_cli] = {
-                                "nombre": ed_nombre,
-                                "telefono": ed_tel,
-                                "saldo": float(ed_saldo)
-                            }
-                            datos["clientes"] = sorted(datos["clientes"], key=lambda x: x["nombre"].lower())
-                            guardar_datos(ARCHIVO_DATOS, datos)
-                            st.success(f"Datos de '{ed_nombre}' actualizados.")
-                            st.rerun()
-
-                st.markdown("---")
-                if cli_actual.get("saldo", 0) > 0:
-                    st.warning(f"⚠️ Este cliente aún tiene un saldo pendiente de **${cli_actual['saldo']:,.2f}**.")
-                
-                confirmar_del = st.checkbox(f"Confirmo que deseo eliminar permanentemente a **{cliente_sel_gestion}**", key="chk_del_cli")
-                if st.button("🗑️ Eliminar Cliente", type="primary", use_container_width=True, disabled=not confirmar_del):
-                    datos["clientes"].pop(idx_cli)
-                    guardar_datos(ARCHIVO_DATOS, datos)
-                    st.success(f"Cliente '{cliente_sel_gestion}' eliminado del directorio.")
-                    st.rerun()
-
+    st.subheader("Directorio de Clientes (Haz doble clic para editar datos o usa '+' para agregar)")
+    
+    df_cli = pd.DataFrame(datos["clientes"]) if datos["clientes"] else pd.DataFrame(columns=["nombre", "telefono", "saldo"])
+    df_cli_editado = st.data_editor(
+        df_cli,
+        num_rows="dynamic",
+        use_container_width=True,
+        hide_index=True,
+        key="editor_clientes",
+        column_config={
+            "nombre": st.column_config.TextColumn("Nombre Completo", required=True),
+            "telefono": st.column_config.TextColumn("Teléfono (WhatsApp)"),
+            "saldo": st.column_config.NumberColumn("Saldo Pendiente ($)", min_value=0.0, format="$%.2f")
+        }
+    )
+    
+    if st.button("💾 Guardar Cambios en Clientes", type="primary"):
+        df_cli_limpio = df_cli_editado.dropna(subset=["nombre"])
+        datos["clientes"] = df_cli_limpio.to_dict(orient="records")
+        guardar_datos(ARCHIVO_DATOS, datos)
+        st.success("¡Directorio de clientes actualizado!")
+        st.rerun()
 
                 
 # 5. PESTAÑA DE HISTORIAL Y GANANCIAS
