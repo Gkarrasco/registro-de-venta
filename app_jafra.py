@@ -188,7 +188,11 @@ if st.session_state["es_superadmin"]:
     st.title("🛡️ Panel de Superadmin - Gestión de Cuentas")
     usuarios = cargar_usuarios()
 
-    tab_alta, tab_lista = st.tabs(["➕ Dar de Alta Consultora", "📋 Cuentas Registradas"])
+    tab_alta, tab_lista, tab_catalogo = st.tabs([
+        "➕ Dar de Alta Consultora", 
+        "📋 Cuentas Registradas", 
+        "📦 Catálogo Maestro"
+    ])
 
     with tab_alta:
         st.subheader("Registrar Nueva Cuenta")
@@ -310,6 +314,103 @@ if st.session_state["es_superadmin"]:
                         st.rerun()
                     else:
                         st.warning(f"No hubo cuentas para actualizar o '{USUARIO_CATALOGO_MAESTRO}' está vacío.")
+
+    with tab_catalogo:
+        st.subheader(f"📦 Gestión del Catálogo Maestro ({USUARIO_CATALOGO_MAESTRO})")
+        st.caption("Actualiza aquí los precios y productos nuevos directamente en la cuenta maestra sin salir de Superadmin.")
+
+        archivo_maestro = obtener_archivo_usuario(USUARIO_CATALOGO_MAESTRO)
+        datos_maestro = cargar_datos(archivo_maestro) or estructura_base(precargar=False)
+
+        # 1. Subida masiva de Excel / CSV al Catálogo Maestro
+        st.markdown("#### 📥 Actualizar desde Excel / CSV")
+        st.info("Las claves existentes actualizarán su descripción, costo y precio (conservando su stock). Las claves nuevas se anexarán.")
+        
+        archivo_excel_maestro = st.file_uploader(
+            "Selecciona tu archivo de catálogo (.csv o .xlsx)", 
+            type=["csv", "xlsx"], 
+            key="uploader_maestro_admin"
+        )
+
+        if archivo_excel_maestro is not None:
+            try:
+                if archivo_excel_maestro.name.endswith(".csv"):
+                    df_imp_m = pd.read_csv(archivo_excel_maestro, dtype={"codigo": str})
+                else:
+                    df_imp_m = pd.read_excel(archivo_excel_maestro, dtype={"codigo": str})
+
+                columnas_req = {"codigo", "nombre", "costo", "precio"}
+                if not columnas_req.issubset(set(df_imp_m.columns)):
+                    st.error("El archivo debe incluir al menos las columnas: codigo, nombre, costo, precio")
+                else:
+                    if st.button("🚀 Actualizar Catálogo Maestro", type="primary", use_container_width=True):
+                        mapa_m = {str(p["codigo"]).strip(): p for p in datos_maestro.get("productos", [])}
+                        nuevos_m, act_m = 0, 0
+                        for _, fila in df_imp_m.iterrows():
+                            cod_s = str(fila["codigo"]).strip()
+                            if not cod_s or cod_s.lower() == "nan":
+                                continue
+                            if cod_s in mapa_m:
+                                mapa_m[cod_s]["nombre"] = str(fila["nombre"]).strip()
+                                mapa_m[cod_s]["costo"] = float(fila["costo"])
+                                mapa_m[cod_s]["precio"] = float(fila["precio"])
+                                act_m += 1
+                            else:
+                                stock_nuevo = int(fila["stock"]) if "stock" in df_imp_m.columns and pd.notna(fila["stock"]) else 0
+                                datos_maestro["productos"].append({
+                                    "codigo": cod_s,
+                                    "nombre": str(fila["nombre"]).strip(),
+                                    "costo": float(fila["costo"]),
+                                    "precio": float(fila["precio"]),
+                                    "stock": stock_nuevo
+                                })
+                                nuevos_m += 1
+                        datos_maestro["productos"] = sorted(datos_maestro["productos"], key=lambda x: str(x["nombre"]).lower())
+                        guardar_datos(archivo_maestro, datos_maestro)
+                        st.success(f"¡Catálogo Maestro actualizado! {nuevos_m} productos nuevos anexados y {act_m} actualizados.")
+                        st.rerun()
+            except Exception as e:
+                st.error(f"Error al procesar el archivo: {e}")
+
+        st.divider()
+        # 2. Vista rápida, buscador y descarga del Catálogo Maestro
+        st.markdown(f"#### 📋 Productos en Catálogo Maestro ({len(datos_maestro.get('productos', []))})")
+        
+        if datos_maestro.get("productos"):
+            busq_m = st.text_input("🔍 Buscar en Catálogo Maestro:", placeholder="Código o nombre...", key="busq_maestro_admin").strip().lower()
+            df_m_vista = pd.DataFrame(datos_maestro["productos"])[["codigo", "nombre", "costo", "precio", "stock"]]
+            df_m_vista = df_m_vista.sort_values(by="nombre", key=lambda col: col.astype(str).str.lower()).reset_index(drop=True)
+
+            if busq_m:
+                mask_m = (
+                    df_m_vista["codigo"].astype(str).str.lower().str.contains(busq_m, na=False) |
+                    df_m_vista["nombre"].astype(str).str.lower().str.contains(busq_m, na=False)
+                )
+                df_m_vista = df_m_vista[mask_m]
+
+            st.dataframe(
+                df_m_vista,
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "codigo": "Código",
+                    "nombre": "Descripción",
+                    "costo": st.column_config.NumberColumn("Costo ($)", format="$%.2f"),
+                    "precio": st.column_config.NumberColumn("Precio Catálogo ($)", format="$%.2f"),
+                    "stock": "Stock Maestro"
+                }
+            )
+
+            csv_maestro_dl = df_m_vista.to_csv(index=False).encode("utf-8-sig")
+            st.download_button(
+                label="📥 Descargar Catálogo Maestro en CSV",
+                data=csv_maestro_dl,
+                file_name=f"catalogo_maestro_{datetime.now().strftime('%Y%m%d')}.csv",
+                mime="text/csv",
+                use_container_width=True
+            )
+        else:
+            st.info("El catálogo maestro aún está vacío. Sube tu archivo Excel arriba para llenarlo.")
 
     st.stop()
 
