@@ -41,9 +41,10 @@ def init_supabase():
 supabase = init_supabase()
 
 # --- CREDENCIALES DEL SUPERADMIN Y CATÁLOGO MAESTRO ---
-SUPERADMIN_USER = "sistemas"
-SUPERADMIN_PASS = "Sistemask4r"
+SUPERADMIN_USER = st.secrets["SUPERADMIN_USER"]
+SUPERADMIN_PASS = st.secrets["SUPERADMIN_PASS"]
 USUARIO_CATALOGO_MAESTRO = "13006492"
+
 
 
 # --- FUNCIONES DE SEGURIDAD Y USUARIOS ---
@@ -161,7 +162,7 @@ if not st.session_state["usuario_actual"]:
         pass_in = st.text_input("Contraseña", type="password")
         
         if st.form_submit_button("Entrar", type="primary"):
-            if user_in == SUPERADMIN_USER and pass_in == SUPERADMIN_PASS:
+            if user_in == SUPERADMIN_USER.lower() and pass_in == SUPERADMIN_PASS:
                 st.session_state["usuario_actual"] = SUPERADMIN_USER
                 st.session_state["es_superadmin"] = True
                 st.rerun()
@@ -213,7 +214,7 @@ if st.session_state["es_superadmin"]:
             if st.form_submit_button("Crear Cuenta y Base de Datos", type="primary"):
                 if not nuevo_user or not nueva_pass:
                     st.warning("Debes asignar un usuario y una contraseña.")
-                elif nuevo_user == SUPERADMIN_USER or nuevo_user in usuarios:
+                elif nuevo_user == SUPERADMIN_USER.lower() or nuevo_user in usuarios:
                     st.error("Ese nombre de usuario ya está en uso. Elige otro.")
                 else:
                     usuarios[nuevo_user] = {
