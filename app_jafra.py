@@ -510,14 +510,22 @@ with tab_ventas:
                     mapa_disp[etiqueta] = (p, disponible_real)
 
         if opciones_disp:
-            c1, c2, c3 = st.columns([3, 1, 1])
-            prod_sel = c1.selectbox(
+            prod_sel = st.selectbox(
                 f"Selecciona producto ({len(opciones_disp)} encontrados)", 
                 opciones_disp, 
                 key="sel_prod_carrito"
             )
             prod_obj, max_disp = mapa_disp[prod_sel]
-            cant_agregar = c2.number_input("Cantidad", min_value=1, max_value=int(max_disp), step=1, key="cant_carrito")
+            
+            c1, c2, c3 = st.columns([1, 1, 1])
+            cant_agregar = c1.number_input("Cantidad", min_value=1, max_value=int(max_disp), step=1, key="cant_carrito")
+            precio_venta_unit = c2.number_input(
+                "Precio Venta ($)", 
+                min_value=0.0, 
+                value=float(prod_obj["precio"]), 
+                step=10.0,
+                key=f"precio_unit_{prod_obj['codigo']}"
+            )
             
             c3.write("")
             c3.write("")
@@ -526,6 +534,7 @@ with tab_ventas:
                 for item in st.session_state["carrito"]:
                     if item["codigo"] == prod_obj["codigo"]:
                         item["cantidad"] += cant_agregar
+                        item["precio"] = float(precio_venta_unit)
                         item["subtotal"] = item["cantidad"] * item["precio"]
                         encontrado = True
                         break
@@ -533,10 +542,11 @@ with tab_ventas:
                     st.session_state["carrito"].append({
                         "codigo": prod_obj["codigo"],
                         "nombre": prod_obj["nombre"],
-                        "precio": prod_obj["precio"],
-                        "costo": prod_obj.get("costo", 0.0),
+                        "precio_lista": float(prod_obj["precio"]),
+                        "precio": float(precio_venta_unit),
+                        "costo": float(prod_obj.get("costo", 0.0)),
                         "cantidad": cant_agregar,
-                        "subtotal": prod_obj["precio"] * cant_agregar
+                        "subtotal": float(precio_venta_unit) * cant_agregar
                     })
                 st.rerun()
         elif busqueda_venta:
@@ -545,12 +555,57 @@ with tab_ventas:
             st.info("Ya agregaste todo el stock disponible al carrito actual.")
 
         if st.session_state["carrito"]:
-            st.markdown("#### 🛍️ Productos en esta nota:")
-            df_carrito = pd.DataFrame(st.session_state["carrito"])[["codigo", "nombre", "cantidad", "precio", "subtotal"]]
-            st.dataframe(df_carrito, use_container_width=True, hide_index=True)
+            st.markdown("#### 🛍️ Productos en esta nota (puedes editar precio unitario en la tabla):")
+            df_carrito_base = pd.DataFrame(st.session_state["carrito"])[["codigo", "nombre", "cantidad", "precio", "subtotal"]]
             
-            total_nota = sum(item["subtotal"] for item in st.session_state["carrito"])
-            st.markdown(f"### Total de la Nota: **${total_nota:,.2f}**")
+            df_carrito_edit = st.data_editor(
+                df_carrito_base,
+                use_container_width=True,
+                hide_index=True,
+                key="editor_carrito_venta",
+                disabled=["codigo", "nombre", "cantidad", "subtotal"],
+                column_config={
+                    "codigo": "Código",
+                    "nombre": "Producto",
+                    "cantidad": "Cant.",
+                    "precio": st.column_config.NumberColumn("Precio Unit. ($)", min_value=0.0, format="$%.2f"),
+                    "subtotal": st.column_config.NumberColumn("Subtotal ($)", format="$%.2f")
+                }
+            )
+            
+            hubo_cambio_precio = False
+            for idx, row in df_carrito_edit.iterrows():
+                nuevo_p = float(row["precio"])
+                if abs(st.session_state["carrito"][idx]["precio"] - nuevo_p) > 0.001:
+                    st.session_state["carrito"][idx]["precio"] = nuevo_p
+                    st.session_state["carrito"][idx]["subtotal"] = nuevo_p * st.session_state["carrito"][idx]["cantidad"]
+                    hubo_cambio_precio = True
+            if hubo_cambio_precio:
+                st.rerun()
+            
+            subtotal_nota = sum(item["subtotal"] for item in st.session_state["carrito"])
+            # --- SECCIÓN DE DESCUENTO GENERAL ---
+            st.markdown("#### 🏷️ Descuento Adicional a la Nota")
+            col_desc_tipo, col_desc_val = st.columns(2)
+            tipo_descuento = col_desc_tipo.radio(
+                "Tipo de descuento", 
+                ["Sin descuento", "Porcentaje (%)", "Monto fijo ($)"], 
+                horizontal=True, 
+                key="tipo_desc_nota"
+            )
+            
+            monto_descuento = 0.0
+            if tipo_descuento == "Porcentaje (%)":
+                pct_desc = col_desc_val.number_input("Porcentaje (%)", min_value=0.0, max_value=100.0, value=0.0, step=5.0, key="pct_desc_nota")
+                monto_descuento = round(subtotal_nota * (pct_desc / 100.0), 2)
+            elif tipo_descuento == "Monto fijo ($)":
+                monto_descuento = col_desc_val.number_input("Descuento ($)", min_value=0.0, max_value=float(subtotal_nota), value=0.0, step=10.0, key="fijo_desc_nota")
+            
+            total_nota = max(0.0, subtotal_nota - monto_descuento)
+            
+            if monto_descuento > 0:
+                st.write(f"Subtotal: **${subtotal_nota:,.2f}** | Descuento: **-${monto_descuento:,.2f}**")
+            st.markdown(f"### Total a Cobrar: **${total_nota:,.2f}**")
             
             col_cli, col_pago = st.columns(2)
             cliente_sel = col_cli.selectbox("Cliente", [c["nombre"] for c in datos["clientes"]], key="cli_nota")
@@ -577,7 +632,11 @@ with tab_ventas:
                 
                 fecha_actual = datetime.now().strftime("%d/%m/%Y %H:%M")
                 resumen_items = ", ".join([f"{i['cantidad']}x {i['nombre']}" for i in st.session_state["carrito"]])
-                ganancia_nota = sum((i["precio"] - i["costo"]) * i["cantidad"] for i in st.session_state["carrito"])
+                if monto_descuento > 0:
+                    resumen_items += f" (Desc: -${monto_descuento:,.2f})"
+                
+                costo_total_nota = sum(i["costo"] * i["cantidad"] for i in st.session_state["carrito"])
+                ganancia_nota = total_nota - costo_total_nota
                 
                 datos["movimientos"].append({
                     "fecha": fecha_actual,
@@ -593,6 +652,8 @@ with tab_ventas:
                     "telefono": tel_cliente,
                     "fecha": fecha_actual,
                     "items": list(st.session_state["carrito"]),
+                    "subtotal": subtotal_nota,
+                    "descuento": monto_descuento,
                     "total": total_nota,
                     "tipo": tipo_venta,
                     "saldo_actual": saldo_final
@@ -609,7 +670,7 @@ with tab_ventas:
         st.divider()
         st.success(f"¡Nota registrada con éxito para {nota['cliente']}!")
         
-        lineas_prod = "\n".join([f"• {i['cantidad']}x {i['nombre']} - ${i['subtotal']:,.2f}" for i in nota["items"]])
+        lineas_prod = "\n".join([f"• {i['cantidad']}x {i['nombre']} (${i['precio']:,.2f} c/u) - ${i['subtotal']:,.2f}" for i in nota["items"]])
         texto_nota = (
             f"*NOTA DE VENTA*\n"
             f"Fecha: {nota['fecha']}\n"
@@ -618,20 +679,25 @@ with tab_ventas:
             f"-----------------------\n"
             f"{lineas_prod}\n"
             f"-----------------------\n"
-            f"*TOTAL: ${nota['total']:,.2f}*\n"
         )
+        if nota.get("descuento", 0) > 0:
+            texto_nota += (
+                f"Subtotal: ${nota['subtotal']:,.2f}\n"
+                f"Descuento aplicado: -${nota['descuento']:,.2f}\n"
+            )
+        texto_nota += f"*TOTAL: ${nota['total']:,.2f}*\n"
         if nota["tipo"] == "Crédito (Fiado)":
             texto_nota += f"Saldo total pendiente: ${nota['saldo_actual']:,.2f}\n"
         texto_nota += "¡Gracias por tu preferencia!"
         
-        st.text_area("Ticket de venta generado:", texto_nota, height=220)
+        st.text_area("Ticket de venta generado:", texto_nota, height=240)
         
         solo_numeros = "".join(filter(str.isdigit, nota["telefono"]))
         if len(solo_numeros) == 10:
             solo_numeros = "52" + solo_numeros
             
         if solo_numeros:
-            link_wa_nota = f"https://wa.me/{solo_numeros}?text={urllib.parse.quote(texto_nota)}"
+            link_wa_nota = f"https://wa.me{solo_numeros}?text={urllib.parse.quote(texto_nota)}"
             st.link_button("📲 Enviar Nota de Venta por WhatsApp", link_wa_nota, type="primary")
         
         if st.button("Cerrar nota"):
