@@ -507,29 +507,19 @@ with tab_ventas:
         st.divider()
         st.success(f"¡Nota registrada con éxito para {nota['cliente']}!")
         
-        lineas_prod = "
-".join([f"• {i['cantidad']}x {i['nombre']} - ${i['subtotal']:,.2f}" for i in nota["items"]])
+        lineas_prod = "\n".join([f"• {i['cantidad']}x {i['nombre']} - ${i['subtotal']:,.2f}" for i in nota["items"]])
         texto_nota = (
-            f"*NOTA DE VENTA*
-"
-            f"Fecha: {nota['fecha']}
-"
-            f"Cliente: {nota['cliente']}
-"
-            f"Forma de pago: {nota['tipo']}
-"
-            f"-----------------------
-"
-            f"{lineas_prod}
-"
-            f"-----------------------
-"
-            f"*TOTAL: ${nota['total']:,.2f}*
-"
+            f"*NOTA DE VENTA*\n"
+            f"Fecha: {nota['fecha']}\n"
+            f"Cliente: {nota['cliente']}\n"
+            f"Forma de pago: {nota['tipo']}\n"
+            f"-----------------------\n"
+            f"{lineas_prod}\n"
+            f"-----------------------\n"
+            f"*TOTAL: ${nota['total']:,.2f}*\n"
         )
         if nota["tipo"] == "Crédito (Fiado)":
-            texto_nota += f"Saldo total pendiente: ${nota['saldo_actual']:,.2f}
-"
+            texto_nota += f"Saldo total pendiente: ${nota['saldo_actual']:,.2f}\n"
         texto_nota += "¡Gracias por tu preferencia!"
         
         st.text_area("Ticket de venta generado:", texto_nota, height=220)
@@ -596,22 +586,14 @@ with tab_abonos:
         st.success(f"Abono registrado correctamente para {rec['cliente']}.")
         
         texto_recibo = (
-            f"*COMPROBANTE DE ABONO*
-"
-            f"Fecha: {rec['fecha']}
-"
-            f"Cliente: {rec['cliente']}
-"
-            f"-----------------------
-"
-            f"Saldo anterior: ${rec['anterior']:,.2f}
-"
-            f"*Abono recibido: ${rec['abono']:,.2f}*
-"
-            f"*Saldo pendiente: ${rec['restante']:,.2f}*
-"
-            f"-----------------------
-"
+            f"*COMPROBANTE DE ABONO*\n"
+            f"Fecha: {rec['fecha']}\n"
+            f"Cliente: {rec['cliente']}\n"
+            f"-----------------------\n"
+            f"Saldo anterior: ${rec['anterior']:,.2f}\n"
+            f"*Abono recibido: ${rec['abono']:,.2f}*\n"
+            f"*Saldo pendiente: ${rec['restante']:,.2f}*\n"
+            f"-----------------------\n"
             f"¡Muchas gracias por tu pago!"
         )
         
