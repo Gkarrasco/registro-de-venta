@@ -40,9 +40,10 @@ def init_supabase():
 
 supabase = init_supabase()
 
-# --- CREDENCIALES DEL SUPERADMIN ---
+# --- CREDENCIALES DEL SUPERADMIN Y CATÁLOGO MAESTRO ---
 SUPERADMIN_USER = "admin"
 SUPERADMIN_PASS = "admin123"
+USUARIO_CATALOGO_MAESTRO = "13006492"
 
 
 # --- FUNCIONES DE SEGURIDAD Y USUARIOS ---
@@ -65,21 +66,6 @@ def obtener_archivo_usuario(usuario):
     user_limpio = "".join(c for c in usuario.lower() if c.isalnum())
     return f"datos_{user_limpio}.json"
 
-def estructura_base(precargar=True):
-    if precargar:
-        return {
-            "productos": [
-                {"codigo": "10101", "nombre": "Navigo Homme 100ml", "costo": 428.0, "precio": 856.0, "stock": 5},
-                {"codigo": "20201", "nombre": "Royal Jelly Suero 30ml", "costo": 275.0, "precio": 550.0, "stock": 3},
-            ],
-            "clientes": [
-                {"nombre": "María Pérez", "telefono": "7751234567", "saldo": 300.0},
-                {"nombre": "Laura Gómez", "telefono": "7759876543", "saldo": 0.0},
-            ],
-            "movimientos": []
-        }
-    return {"productos": [], "clientes": [], "movimientos": []}
-
 def cargar_datos(archivo):
     res = supabase.table("archivos_jafra").select("contenido").eq("nombre_archivo", archivo).execute()
     return res.data[0]["contenido"] if res.data else None
@@ -89,6 +75,74 @@ def guardar_datos(archivo, datos):
         "nombre_archivo": archivo,
         "contenido": datos
     }, on_conflict="nombre_archivo").execute()
+
+def estructura_base(precargar=True):
+    if precargar:
+        archivo_maestro = obtener_archivo_usuario(USUARIO_CATALOGO_MAESTRO)
+        datos_maestro = cargar_datos(archivo_maestro)
+        
+        if datos_maestro and datos_maestro.get("productos"):
+            productos_sin_stock = []
+            for p in datos_maestro["productos"]:
+                productos_sin_stock.append({
+                    "codigo": p["codigo"],
+                    "nombre": p["nombre"],
+                    "costo": float(p.get("costo", 0.0)),
+                    "precio": float(p.get("precio", 0.0)),
+                    "stock": 0
+                })
+            return {
+                "productos": productos_sin_stock,
+                "clientes": [],
+                "movimientos": []
+            }
+            
+        return {
+            "productos": [
+                {"codigo": "10101", "nombre": "Navigo Homme 100ml", "costo": 428.0, "precio": 856.0, "stock": 0},
+                {"codigo": "20201", "nombre": "Royal Jelly Suero 30ml", "costo": 275.0, "precio": 550.0, "stock": 0},
+            ],
+            "clientes": [],
+            "movimientos": []
+        }
+    return {"productos": [], "clientes": [], "movimientos": []}
+
+def sincronizar_catalogo_a_usuario(usuario_destino):
+    if usuario_destino == USUARIO_CATALOGO_MAESTRO:
+        return 0, 0
+
+    archivo_maestro = obtener_archivo_usuario(USUARIO_CATALOGO_MAESTRO)
+    datos_maestro = cargar_datos(archivo_maestro)
+    if not datos_maestro or not datos_maestro.get("productos"):
+        return None, None
+
+    archivo_destino = obtener_archivo_usuario(usuario_destino)
+    datos_destino = cargar_datos(archivo_destino) or estructura_base(precargar=False)
+
+    mapa_destino = {str(p["codigo"]).strip(): p for p in datos_destino.get("productos", [])}
+    nuevos, actualizados = 0, 0
+
+    for p_m in datos_maestro["productos"]:
+        cod = str(p_m["codigo"]).strip()
+        if cod in mapa_destino:
+            mapa_destino[cod]["nombre"] = str(p_m["nombre"]).strip()
+            mapa_destino[cod]["costo"] = float(p_m.get("costo", 0.0))
+            mapa_destino[cod]["precio"] = float(p_m.get("precio", 0.0))
+            actualizados += 1
+        else:
+            datos_destino["productos"].append({
+                "codigo": cod,
+                "nombre": str(p_m["nombre"]).strip(),
+                "costo": float(p_m.get("costo", 0.0)),
+                "precio": float(p_m.get("precio", 0.0)),
+                "stock": 0
+            })
+            nuevos += 1
+
+    datos_destino["productos"] = sorted(datos_destino["productos"], key=lambda x: str(x["nombre"]).lower())
+    guardar_datos(archivo_destino, datos_destino)
+    return nuevos, actualizados
+
 
 # --- PANTALLA DE LOGIN ---
 if "usuario_actual" not in st.session_state:
@@ -146,7 +200,10 @@ if st.session_state["es_superadmin"]:
             
             opcion_inicio = st.radio(
                 "Configuración inicial de su base de datos:",
-                ["Desde cero (inventario y clientes vacíos)", "Precargada (con productos y clientes de ejemplo)"]
+                [
+                    "Desde cero (inventario y clientes vacíos)", 
+                    f"Precargada (con todo el catálogo de '{USUARIO_CATALOGO_MAESTRO}' sin existencias)"
+                ]
             )
 
             if st.form_submit_button("Crear Cuenta y Base de Datos", type="primary"):
@@ -222,6 +279,38 @@ if st.session_state["es_superadmin"]:
                     st.success(f"Cuenta '{user_editar}' eliminada.")
                     st.rerun()
 
+            st.divider()
+            st.markdown("#### 🔄 Sincronizar Catálogo Maestro (Precios y Nuevos)")
+            st.caption(f"Copia precios actuales y productos nuevos (con stock 0) desde `{USUARIO_CATALOGO_MAESTRO}` sin tocar las existencias actuales.")
+
+            col_sync_uno, col_sync_todos = st.columns(2)
+
+            with col_sync_uno:
+                if st.button(f"🔄 Sincronizar solo a '{user_editar}'", use_container_width=True):
+                    if user_editar == USUARIO_CATALOGO_MAESTRO:
+                        st.info("Esa es tu cuenta maestra; ya tiene el catálogo actualizado.")
+                    else:
+                        nuevos, act = sincronizar_catalogo_a_usuario(user_editar)
+                        if nuevos is None:
+                            st.error(f"No se encontró catálogo en la cuenta maestra '{USUARIO_CATALOGO_MAESTRO}'.")
+                        else:
+                            st.success(f"¡Listo! '{user_editar}': {nuevos} productos nuevos y {act} actualizados.")
+                            st.rerun()
+
+            with col_sync_todos:
+                if st.button("🌐 Sincronizar a TODAS las cuentas", type="primary", use_container_width=True):
+                    total_cuentas = 0
+                    for u_key in usuarios.keys():
+                        if u_key != USUARIO_CATALOGO_MAESTRO:
+                            n, a = sincronizar_catalogo_a_usuario(u_key)
+                            if n is not None:
+                                total_cuentas += 1
+                    if total_cuentas > 0:
+                        st.success(f"¡Catálogo sincronizado en {total_cuentas} cuenta(s) con éxito!")
+                        st.rerun()
+                    else:
+                        st.warning(f"No hubo cuentas para actualizar o '{USUARIO_CATALOGO_MAESTRO}' está vacío.")
+
     st.stop()
 
 
@@ -254,7 +343,7 @@ with st.sidebar:
     st.divider()
     with st.expander("⚙️ Opciones de Base de Datos"):
         st.caption("Reiniciar mi información:")
-        if st.button("🔄 Cargar Datos de Ejemplo", use_container_width=True):
+        if st.button("🔄 Cargar Catálogo Base (Stock 0)", use_container_width=True):
             datos = estructura_base(precargar=True)
             guardar_datos(ARCHIVO_DATOS, datos)
             st.rerun()
@@ -295,7 +384,6 @@ with tab_ventas:
     if not productos_con_stock or not datos["clientes"]:
         st.warning("Asegúrate de tener al menos un producto con stock disponible y un cliente registrado.")
     else:
-        # --- BUSCADOR POR CLAVE O NOMBRE ---
         busqueda_venta = st.text_input(
             "🔍 Buscar producto por clave o nombre:",
             placeholder="Escribe código o descripción (ej. 10101, Navigo...)",
@@ -306,7 +394,6 @@ with tab_ventas:
         opciones_disp = []
         mapa_disp = {}
         
-        # Ordenar alfabéticamente por nombre para facilitar la selección
         productos_ordenados = sorted(productos_con_stock, key=lambda x: str(x["nombre"]).lower())
 
         for p in productos_ordenados:
@@ -315,7 +402,6 @@ with tab_ventas:
                 cod_str = str(p["codigo"]).lower()
                 nom_str = str(p["nombre"]).lower()
                 
-                # Filtrar si el usuario escribió algo en el buscador
                 if not busqueda_venta or (busqueda_venta in cod_str or busqueda_venta in nom_str):
                     etiqueta = f"{p['codigo']} - {p['nombre']} (${p['precio']:,.2f}) | Disp: {disponible_real}"
                     opciones_disp.append(etiqueta)
@@ -421,19 +507,29 @@ with tab_ventas:
         st.divider()
         st.success(f"¡Nota registrada con éxito para {nota['cliente']}!")
         
-        lineas_prod = "\n".join([f"• {i['cantidad']}x {i['nombre']} - ${i['subtotal']:,.2f}" for i in nota["items"]])
+        lineas_prod = "
+".join([f"• {i['cantidad']}x {i['nombre']} - ${i['subtotal']:,.2f}" for i in nota["items"]])
         texto_nota = (
-            f"*NOTA DE VENTA*\n"
-            f"Fecha: {nota['fecha']}\n"
-            f"Cliente: {nota['cliente']}\n"
-            f"Forma de pago: {nota['tipo']}\n"
-            f"-----------------------\n"
-            f"{lineas_prod}\n"
-            f"-----------------------\n"
-            f"*TOTAL: ${nota['total']:,.2f}*\n"
+            f"*NOTA DE VENTA*
+"
+            f"Fecha: {nota['fecha']}
+"
+            f"Cliente: {nota['cliente']}
+"
+            f"Forma de pago: {nota['tipo']}
+"
+            f"-----------------------
+"
+            f"{lineas_prod}
+"
+            f"-----------------------
+"
+            f"*TOTAL: ${nota['total']:,.2f}*
+"
         )
         if nota["tipo"] == "Crédito (Fiado)":
-            texto_nota += f"Saldo total pendiente: ${nota['saldo_actual']:,.2f}\n"
+            texto_nota += f"Saldo total pendiente: ${nota['saldo_actual']:,.2f}
+"
         texto_nota += "¡Gracias por tu preferencia!"
         
         st.text_area("Ticket de venta generado:", texto_nota, height=220)
@@ -443,13 +539,12 @@ with tab_ventas:
             solo_numeros = "52" + solo_numeros
             
         if solo_numeros:
-            link_wa_nota = f"https://wa.me{solo_numeros}?text={urllib.parse.quote(texto_nota)}"
+            link_wa_nota = f"https://wa.me/{solo_numeros}?text={urllib.parse.quote(texto_nota)}"
             st.link_button("📲 Enviar Nota de Venta por WhatsApp", link_wa_nota, type="primary")
         
         if st.button("Cerrar nota"):
             del st.session_state["ultima_nota"]
             st.rerun()
-
 
 
 # 2. PESTAÑA DE ABONOS
@@ -501,14 +596,22 @@ with tab_abonos:
         st.success(f"Abono registrado correctamente para {rec['cliente']}.")
         
         texto_recibo = (
-            f"*COMPROBANTE DE ABONO*\n"
-            f"Fecha: {rec['fecha']}\n"
-            f"Cliente: {rec['cliente']}\n"
-            f"-----------------------\n"
-            f"Saldo anterior: ${rec['anterior']:,.2f}\n"
-            f"*Abono recibido: ${rec['abono']:,.2f}*\n"
-            f"*Saldo pendiente: ${rec['restante']:,.2f}*\n"
-            f"-----------------------\n"
+            f"*COMPROBANTE DE ABONO*
+"
+            f"Fecha: {rec['fecha']}
+"
+            f"Cliente: {rec['cliente']}
+"
+            f"-----------------------
+"
+            f"Saldo anterior: ${rec['anterior']:,.2f}
+"
+            f"*Abono recibido: ${rec['abono']:,.2f}*
+"
+            f"*Saldo pendiente: ${rec['restante']:,.2f}*
+"
+            f"-----------------------
+"
             f"¡Muchas gracias por tu pago!"
         )
         
@@ -535,7 +638,6 @@ with tab_abonos:
 with tab_inventario:
     st.subheader("📦 Inventario Actual")
     
-    # Buscador grande y cómodo para celular
     busqueda_inv = st.text_input(
         "🔍 Buscar producto por código o descripción:",
         placeholder="Ej. Navigo, 10101, Royal...",
@@ -544,11 +646,9 @@ with tab_inventario:
     
     df_prod = pd.DataFrame(datos["productos"]) if datos["productos"] else pd.DataFrame(columns=["codigo", "nombre", "costo", "precio", "stock"])
     
-    # Ordenar alfabéticamente por Descripción ('nombre')
     if not df_prod.empty:
         df_prod = df_prod.sort_values(by="nombre", key=lambda col: col.astype(str).str.lower()).reset_index(drop=True)
     
-    # Filtrar si hay texto en el buscador
     if busqueda_inv and not df_prod.empty:
         mascara = (
             df_prod["codigo"].astype(str).str.lower().str.contains(busqueda_inv, na=False) |
@@ -586,7 +686,6 @@ with tab_inventario:
         else:
             datos["productos"] = df_limpio.to_dict(orient="records")
             
-        # Mantener siempre ordenado alfabéticamente por Descripción al guardar
         datos["productos"] = sorted(datos["productos"], key=lambda x: str(x["nombre"]).lower())
         
         guardar_datos(ARCHIVO_DATOS, datos)
@@ -596,7 +695,6 @@ with tab_inventario:
 
     st.divider()
     with st.expander("📂 Carga Masiva y Respaldo de Catálogo (Excel / CSV)"):
-        # --- NUEVA OPCIÓN: DESCARGAR CATÁLOGO ACTUAL ---
         st.markdown("#### 📤 Descargar mi catálogo actual")
         if datos["productos"]:
             df_exportar = pd.DataFrame(datos["productos"])[["codigo", "nombre", "costo", "precio", "stock"]]
@@ -613,7 +711,6 @@ with tab_inventario:
             st.info("Tu inventario está vacío, aún no hay catálogo para descargar.")
 
         st.divider()
-        # --- CARGA MASIVA EXISTENTE ---
         st.markdown("#### 📥 Subir productos desde archivo")
         st.markdown("1. Descarga la plantilla vacía si vas a capturar desde cero:")
         df_plantilla = pd.DataFrame([
