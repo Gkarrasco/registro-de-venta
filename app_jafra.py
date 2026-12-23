@@ -295,20 +295,39 @@ with tab_ventas:
     if not productos_con_stock or not datos["clientes"]:
         st.warning("Asegúrate de tener al menos un producto con stock disponible y un cliente registrado.")
     else:
+        # --- BUSCADOR POR CLAVE O NOMBRE ---
+        busqueda_venta = st.text_input(
+            "🔍 Buscar producto por clave o nombre:",
+            placeholder="Escribe código o descripción (ej. 10101, Navigo...)",
+            key="buscar_prod_venta"
+        ).strip().lower()
+
         en_carrito = {item["codigo"]: item["cantidad"] for item in st.session_state["carrito"]}
         opciones_disp = []
         mapa_disp = {}
         
-        for p in productos_con_stock:
+        # Ordenar alfabéticamente por nombre para facilitar la selección
+        productos_ordenados = sorted(productos_con_stock, key=lambda x: str(x["nombre"]).lower())
+
+        for p in productos_ordenados:
             disponible_real = p["stock"] - en_carrito.get(p["codigo"], 0)
             if disponible_real > 0:
-                etiqueta = f"{p['codigo']} - {p['nombre']} (${p['precio']:,.2f}) | Disp: {disponible_real}"
-                opciones_disp.append(etiqueta)
-                mapa_disp[etiqueta] = (p, disponible_real)
+                cod_str = str(p["codigo"]).lower()
+                nom_str = str(p["nombre"]).lower()
+                
+                # Filtrar si el usuario escribió algo en el buscador
+                if not busqueda_venta or (busqueda_venta in cod_str or busqueda_venta in nom_str):
+                    etiqueta = f"{p['codigo']} - {p['nombre']} (${p['precio']:,.2f}) | Disp: {disponible_real}"
+                    opciones_disp.append(etiqueta)
+                    mapa_disp[etiqueta] = (p, disponible_real)
 
         if opciones_disp:
             c1, c2, c3 = st.columns([3, 1, 1])
-            prod_sel = c1.selectbox("Selecciona producto", opciones_disp, key="sel_prod_carrito")
+            prod_sel = c1.selectbox(
+                f"Selecciona producto ({len(opciones_disp)} encontrados)", 
+                opciones_disp, 
+                key="sel_prod_carrito"
+            )
             prod_obj, max_disp = mapa_disp[prod_sel]
             cant_agregar = c2.number_input("Cantidad", min_value=1, max_value=int(max_disp), step=1, key="cant_carrito")
             
@@ -332,6 +351,8 @@ with tab_ventas:
                         "subtotal": prod_obj["precio"] * cant_agregar
                     })
                 st.rerun()
+        elif busqueda_venta:
+            st.warning(f"No se encontraron productos disponibles con '{busqueda_venta}'.")
         else:
             st.info("Ya agregaste todo el stock disponible al carrito actual.")
 
@@ -422,12 +443,13 @@ with tab_ventas:
             solo_numeros = "52" + solo_numeros
             
         if solo_numeros:
-            link_wa_nota = f"https://wa.me/{solo_numeros}?text={urllib.parse.quote(texto_nota)}"
+            link_wa_nota = f"https://wa.me{solo_numeros}?text={urllib.parse.quote(texto_nota)}"
             st.link_button("📲 Enviar Nota de Venta por WhatsApp", link_wa_nota, type="primary")
         
         if st.button("Cerrar nota"):
             del st.session_state["ultima_nota"]
             st.rerun()
+
 
 
 # 2. PESTAÑA DE ABONOS
