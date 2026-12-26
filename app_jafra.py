@@ -713,75 +713,48 @@ with tab_abonos:
     if not deudores:
         st.info("Ningún cliente tiene saldo pendiente.")
     else:
-        with st.form("form_abono"):
-            opciones_deuda = [f"{c['nombre']} (Debe: ${c['saldo']:,.2f})" for c in deudores]
-            deudor_sel = st.selectbox("Seleccionar Cliente", opciones_deuda)
-            idx_deudor = opciones_deuda.index(deudor_sel)
-            cliente_obj = deudores[idx_deudor]
-            
-            monto_abono = st.number_input("Monto a abonar ($)", min_value=1.0, max_value=float(cliente_obj["saldo"]), step=50.0)
-            
-            if st.form_submit_button("Registrar Abono"):
-                saldo_anterior = cliente_obj["saldo"]
-                for c in datos["clientes"]:
-                    if c["nombre"] == cliente_obj["nombre"]:
-                        c["saldo"] -= monto_abono
-                        nuevo_saldo = c["saldo"]
-                        tel_cliente = str(c.get("telefono", "")).strip()
-                        break
-                
-                fecha_actual = datetime.now().strftime("%d/%m/%Y %H:%M")
-                datos["movimientos"].append({
-                    "fecha": fecha_actual,
-                    "tipo": "Abono",
-                    "detalle": f"Abono de {cliente_obj['nombre']}",
-                    "monto": monto_abono
-                })
-                guardar_datos(ARCHIVO_DATOS, datos)
-                
-                st.session_state["ultimo_recibo"] = {
-                    "cliente": cliente_obj["nombre"],
-                    "telefono": tel_cliente,
-                    "fecha": fecha_actual,
-                    "anterior": saldo_anterior,
-                    "abono": monto_abono,
-                    "restante": nuevo_saldo
-                }
-                st.rerun()
-
-    if "ultimo_recibo" in st.session_state:
-        rec = st.session_state["ultimo_recibo"]
-        st.success(f"Abono registrado correctamente para {rec['cliente']}.")
+        opciones_deuda = [f"{c['nombre']} (Debe: ${c['saldo']:,.2f})" for c in deudores]
+        deudor_sel = st.selectbox("Seleccionar Cliente", opciones_deuda, key="sel_deudor_abono")
+        idx_deudor = opciones_deuda.index(deudor_sel)
+        cliente_obj = deudores[idx_deudor]
         
-        texto_recibo = (
-            f"*COMPROBANTE DE ABONO*\n"
-            f"Fecha: {rec['fecha']}\n"
-            f"Cliente: {rec['cliente']}\n"
-            f"-----------------------\n"
-            f"Saldo anterior: ${rec['anterior']:,.2f}\n"
-            f"*Abono recibido: ${rec['abono']:,.2f}*\n"
-            f"*Saldo pendiente: ${rec['restante']:,.2f}*\n"
-            f"-----------------------\n"
-            f"¡Muchas gracias por tu pago!"
+        monto_abono = st.number_input(
+            "Monto a abonar ($)", 
+            min_value=1.0, 
+            max_value=float(cliente_obj["saldo"]), 
+            value=min(50.0, float(cliente_obj["saldo"])),
+            step=10.0,
+            key=f"monto_abono_{cliente_obj['nombre']}"
         )
         
-        st.text_area("Vista previa del recibo (puedes copiarlo o enviarlo directo):", texto_recibo, height=190)
-        
-        solo_numeros = "".join(filter(str.isdigit, rec["telefono"]))
-        if len(solo_numeros) == 10:
-            solo_numeros = "52" + solo_numeros
+        if st.button("✅ Registrar Abono", type="primary", use_container_width=True):
+            saldo_anterior = float(cliente_obj["saldo"])
+            for c in datos["clientes"]:
+                if c["nombre"] == cliente_obj["nombre"]:
+                    c["saldo"] = round(c["saldo"] - float(monto_abono), 2)
+                    nuevo_saldo = c["saldo"]
+                    tel_cliente = str(c.get("telefono", "")).strip()
+                    break
             
-        mensaje_url = urllib.parse.quote(texto_recibo)
-        
-        if solo_numeros:
-            link_wa = f"https://wa.me/{solo_numeros}?text={mensaje_url}"
-            st.link_button("📲 Enviar Comprobante por WhatsApp", link_wa, type="primary")
-        else:
-            st.warning("Este cliente no tiene teléfono registrado. Copia el texto de arriba para enviarlo manualmente.")
+            fecha_actual = datetime.now().strftime("%d/%m/%Y %H:%M")
+            datos["movimientos"].append({
+                "fecha": fecha_actual,
+                "tipo": "Abono",
+                "detalle": f"Abono de {cliente_obj['nombre']}",
+                "monto": float(monto_abono)
+            })
+            guardar_datos(ARCHIVO_DATOS, datos)
             
-        if st.button("Cerrar comprobante"):
-            del st.session_state["ultimo_recibo"]
+            st.session_state["ultimo_recibo"] = {
+                "cliente": cliente_obj["nombre"],
+                "telefono": tel_cliente,
+                "fecha": fecha_actual,
+                "anterior": saldo_anterior,
+                "abono": float(monto_abono),
+                "restante": nuevo_saldo
+            }
             st.rerun()
+
 
 
 # 3. PESTAÑA DE INVENTARIO
