@@ -697,7 +697,7 @@ with tab_ventas:
             solo_numeros = "52" + solo_numeros
             
         if solo_numeros:
-            link_wa_nota = f"https://wa.me{solo_numeros}?text={urllib.parse.quote(texto_nota)}"
+            link_wa_nota = f"https://wa.me/{solo_numeros}?text={urllib.parse.quote(texto_nota)}"
             st.link_button("📲 Enviar Nota de Venta por WhatsApp", link_wa_nota, type="primary")
         
         if st.button("Cerrar nota"):
