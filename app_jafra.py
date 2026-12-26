@@ -823,7 +823,7 @@ with tab_abonos:
         mensaje_url = urllib.parse.quote(texto_recibo)
         
         if solo_numeros:
-            link_wa = f"https://wa.me{solo_numeros}?text={mensaje_url}"
+            link_wa = f"https://wa.me/{solo_numeros}?text={mensaje_url}"
             st.link_button(texto_boton, link_wa, type="primary", use_container_width=True)
         else:
             st.warning("Este cliente no tiene teléfono registrado. Copia el texto de arriba para enviarlo manualmente.")
