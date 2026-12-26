@@ -707,7 +707,7 @@ with tab_ventas:
 
 # 2. PESTAÑA DE ABONOS
 with tab_abonos:
-    st.subheader("Registrar Abono de Cliente")
+    st.subheader("Registrar Abono o Liquidación")
     deudores = [c for c in datos["clientes"] if c["saldo"] > 0]
     
     if not deudores:
@@ -717,43 +717,121 @@ with tab_abonos:
         deudor_sel = st.selectbox("Seleccionar Cliente", opciones_deuda, key="sel_deudor_abono")
         idx_deudor = opciones_deuda.index(deudor_sel)
         cliente_obj = deudores[idx_deudor]
+        saldo_disp = float(cliente_obj["saldo"])
         
-        monto_abono = st.number_input(
-            "Monto a abonar ($)", 
+        col_monto, col_liq = st.columns([2, 1])
+        
+        # Botón rápido para poner el monto total de liquidación
+        key_input = f"monto_abono_{cliente_obj['nombre']}"
+        if key_input not in st.session_state:
+            st.session_state[key_input] = min(50.0, saldo_disp)
+
+        col_liq.write("")
+        col_liq.write("")
+        if col_liq.button("💯 Liquidar Total", use_container_width=True):
+            st.session_state[key_input] = saldo_disp
+            st.rerun()
+
+        monto_abono = col_monto.number_input(
+            "Monto a pagar ($)", 
             min_value=1.0, 
-            max_value=float(cliente_obj["saldo"]), 
-            value=min(50.0, float(cliente_obj["saldo"])),
+            max_value=saldo_disp, 
             step=10.0,
-            key=f"monto_abono_{cliente_obj['nombre']}"
+            key=key_input
         )
         
-        if st.button("✅ Registrar Abono", type="primary", use_container_width=True):
-            saldo_anterior = float(cliente_obj["saldo"])
+        if st.button("✅ Registrar Pago", type="primary", use_container_width=True):
+            saldo_anterior = saldo_disp
             for c in datos["clientes"]:
                 if c["nombre"] == cliente_obj["nombre"]:
-                    c["saldo"] = round(c["saldo"] - float(monto_abono), 2)
+                    c["saldo"] = max(0.0, round(c["saldo"] - float(monto_abono), 2))
                     nuevo_saldo = c["saldo"]
-                    tel_cliente = str(c.get("telefono", "")).strip()
+                    # Limpiar teléfono por si viene como número con .0 (ej. 7751234567.0)
+                    tel_raw = str(c.get("telefono", "")).strip()
+                    if tel_raw.endswith(".0"):
+                        tel_raw = tel_raw[:-2]
+                    tel_cliente = tel_raw
                     break
             
+            es_liquidacion = (nuevo_saldo <= 0.01)
+            tipo_mov = "Liquidación" if es_liquidacion else "Abono"
             fecha_actual = datetime.now().strftime("%d/%m/%Y %H:%M")
+            
             datos["movimientos"].append({
                 "fecha": fecha_actual,
-                "tipo": "Abono",
-                "detalle": f"Abono de {cliente_obj['nombre']}",
+                "tipo": "Abono", # Se mantiene como "Abono" para que sume en el historial de abonos recibidos
+                "detalle": f"{tipo_mov} de {cliente_obj['nombre']}",
                 "monto": float(monto_abono)
             })
             guardar_datos(ARCHIVO_DATOS, datos)
             
+            # Limpiar el estado del input para futuros pagos
+            if key_input in st.session_state:
+                del st.session_state[key_input]
+                
             st.session_state["ultimo_recibo"] = {
                 "cliente": cliente_obj["nombre"],
                 "telefono": tel_cliente,
                 "fecha": fecha_actual,
                 "anterior": saldo_anterior,
                 "abono": float(monto_abono),
-                "restante": nuevo_saldo
+                "restante": nuevo_saldo,
+                "liquidado": es_liquidacion
             }
             st.rerun()
+
+    # Bloque independiente: siempre se muestra aunque el cliente haya quedado en $0.00
+    if "ultimo_recibo" in st.session_state:
+        rec = st.session_state["ultimo_recibo"]
+        st.divider()
+        
+        if rec.get("liquidado"):
+            st.success(f"🎉 ¡Cuenta LIQUIDADA por {rec['cliente']}!")
+            texto_recibo = (
+                f"*COMPROBANTE DE LIQUIDACIÓN*\n"
+                f"Fecha: {rec['fecha']}\n"
+                f"Cliente: {rec['cliente']}\n"
+                f"-----------------------\n"
+                f"Saldo anterior: ${rec['anterior']:,.2f}\n"
+                f"*Pago recibido: ${rec['abono']:,.2f}*\n"
+                f"*Estado: ¡CUENTA LIQUIDADA! ($0.00)*\n"
+                f"-----------------------\n"
+                f"¡Muchas gracias por tu pago y preferencia!"
+            )
+            texto_boton = "📲 Enviar Comprobante de Liquidación por WhatsApp"
+        else:
+            st.success(f"Abono registrado correctamente para {rec['cliente']}.")
+            texto_recibo = (
+                f"*COMPROBANTE DE ABONO*\n"
+                f"Fecha: {rec['fecha']}\n"
+                f"Cliente: {rec['cliente']}\n"
+                f"-----------------------\n"
+                f"Saldo anterior: ${rec['anterior']:,.2f}\n"
+                f"*Abono recibido: ${rec['abono']:,.2f}*\n"
+                f"*Saldo pendiente: ${rec['restante']:,.2f}*\n"
+                f"-----------------------\n"
+                f"¡Muchas gracias por tu pago!"
+            )
+            texto_boton = "📲 Enviar Comprobante de Abono por WhatsApp"
+        
+        st.text_area("Vista previa del recibo:", texto_recibo, height=200)
+        
+        solo_numeros = "".join(filter(str.isdigit, rec["telefono"]))
+        if len(solo_numeros) == 10:
+            solo_numeros = "52" + solo_numeros
+            
+        mensaje_url = urllib.parse.quote(texto_recibo)
+        
+        if solo_numeros:
+            link_wa = f"https://wa.me{solo_numeros}?text={mensaje_url}"
+            st.link_button(texto_boton, link_wa, type="primary", use_container_width=True)
+        else:
+            st.warning("Este cliente no tiene teléfono registrado. Copia el texto de arriba para enviarlo manualmente.")
+            
+        if st.button("Cerrar comprobante", use_container_width=True):
+            del st.session_state["ultimo_recibo"]
+            st.rerun()
+
 
 
 
