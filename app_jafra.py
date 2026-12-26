@@ -1060,7 +1060,9 @@ with tab_historial:
         else:
             opciones_abonos = [f"{a['fecha']} | {a['detalle']} (${a['monto']:,.2f})" for a in abonos_hist]
             abono_sel_txt = st.selectbox("Selecciona el abono a reenviar:", opciones_abonos, key="sel_reenviar_abono")
-            abono_obj = abonos_hist[opciones_abonos.index(abono_sel_txt)]
+            idx_abono = opciones_abonos.index(abono_sel_txt)
+            abono_obj = abonos_hist[idx_abono]
+
             
             # Recuperar cliente y teléfono (incluso para los abonos que ya habías hecho antes de este cambio)
             nombre_cli = abono_obj.get("cliente")
@@ -1114,8 +1116,8 @@ with tab_historial:
                     f"¡Muchas gracias por tu pago!"
                 )
             
-            st.text_area("Vista previa del comprobante:", texto_reenvio, height=180, key="txt_reenvio_abono")
-            
+            st.text_area("Vista previa del comprobante:", texto_reenvio, height=180, key=f"txt_reenvio_abono_{idx_abono}")
+   
             solo_num = "".join(filter(str.isdigit, str(tel_cli)))
             if len(solo_num) == 10:
                 solo_num = "52" + solo_num
