@@ -759,10 +759,16 @@ with tab_abonos:
             
             datos["movimientos"].append({
                 "fecha": fecha_actual,
-                "tipo": "Abono", # Se mantiene como "Abono" para que sume en el historial de abonos recibidos
+                "tipo": "Abono",
                 "detalle": f"{tipo_mov} de {cliente_obj['nombre']}",
-                "monto": float(monto_abono)
+                "monto": float(monto_abono),
+                "cliente": cliente_obj["nombre"],
+                "telefono": tel_cliente,
+                "saldo_anterior": saldo_anterior,
+                "saldo_restante": nuevo_saldo,
+                "liquidado": es_liquidacion
             })
+
             guardar_datos(ARCHIVO_DATOS, datos)
             
             # Limpiar el estado del input para futuros pagos
@@ -1021,12 +1027,90 @@ with tab_historial:
         elif filtro == "Solo Abonos":
             df_mostrar = df_mostrar[df_mostrar["tipo"] == "Abono"]
             
-        st.dataframe(df_mostrar.iloc[::-1], use_container_width=True, hide_index=True)
+        # Mostrar solo las columnas principales en la tabla visual
+        cols_tabla = [c for c in ["fecha", "tipo", "detalle", "monto", "ganancia"] if c in df_mostrar.columns]
+        st.dataframe(df_mostrar[cols_tabla].iloc[::-1], use_container_width=True, hide_index=True)
         
-        csv_historial = df_mostrar.to_csv(index=False).encode("utf-8-sig")
+        csv_historial = df_mostrar[cols_tabla].to_csv(index=False).encode("utf-8-sig")
         st.download_button(
             label="⬇️ Descargar Reporte en Excel (CSV)",
             data=csv_historial,
             file_name=f"reporte_{usuario}.csv",
             mime="text/csv"
         )
+
+        # --- SECCIÓN PARA REENVIAR COMPROBANTES DE ABONO ---
+        st.divider()
+        st.subheader("📲 Reenviar Comprobante de Abono Anterior")
+        abonos_hist = [m for m in reversed(datos["movimientos"]) if m.get("tipo") == "Abono"]
+        
+        if not abonos_hist:
+            st.info("Aún no hay abonos en el historial.")
+        else:
+            opciones_abonos = [f"{a['fecha']} | {a['detalle']} (${a['monto']:,.2f})" for a in abonos_hist]
+            abono_sel_txt = st.selectbox("Selecciona el abono a reenviar:", opciones_abonos, key="sel_reenviar_abono")
+            abono_obj = abonos_hist[opciones_abonos.index(abono_sel_txt)]
+            
+            # Recuperar cliente y teléfono (incluso para los abonos que ya habías hecho antes de este cambio)
+            nombre_cli = abono_obj.get("cliente")
+            if not nombre_cli:
+                nombre_cli = abono_obj["detalle"].replace("Liquidación de ", "").replace("Abono de ", "").strip()
+            
+            tel_cli = abono_obj.get("telefono", "")
+            if not tel_cli:
+                for c in datos["clientes"]:
+                    if c["nombre"] == nombre_cli:
+                        tel_cli = str(c.get("telefono", "")).strip()
+                        if tel_cli.endswith(".0"):
+                            tel_cli = tel_cli[:-2]
+                        break
+            
+            # Armar el recibo según si tiene datos históricos o es de los primeros que hiciste
+            if "saldo_anterior" in abono_obj and "saldo_restante" in abono_obj:
+                if abono_obj.get("liquidado"):
+                    texto_reenvio = (
+                        f"*COMPROBANTE DE LIQUIDACIÓN (Copia)*\n"
+                        f"Fecha: {abono_obj['fecha']}\n"
+                        f"Cliente: {nombre_cli}\n"
+                        f"-----------------------\n"
+                        f"Saldo anterior: ${abono_obj['saldo_anterior']:,.2f}\n"
+                        f"*Pago recibido: ${abono_obj['monto']:,.2f}*\n"
+                        f"*Estado: ¡CUENTA LIQUIDADA! ($0.00)*\n"
+                        f"-----------------------\n"
+                        f"¡Muchas gracias por tu pago y preferencia!"
+                    )
+                else:
+                    texto_reenvio = (
+                        f"*COMPROBANTE DE ABONO (Copia)*\n"
+                        f"Fecha: {abono_obj['fecha']}\n"
+                        f"Cliente: {nombre_cli}\n"
+                        f"-----------------------\n"
+                        f"Saldo anterior: ${abono_obj['saldo_anterior']:,.2f}\n"
+                        f"*Abono recibido: ${abono_obj['monto']:,.2f}*\n"
+                        f"*Saldo pendiente: ${abono_obj['saldo_restante']:,.2f}*\n"
+                        f"-----------------------\n"
+                        f"¡Muchas gracias por tu pago!"
+                    )
+            else:
+                # Compatibilidad para los abonos que ya hiciste antes de agregar este código
+                texto_reenvio = (
+                    f"*COMPROBANTE DE ABONO (Copia)*\n"
+                    f"Fecha: {abono_obj['fecha']}\n"
+                    f"Cliente: {nombre_cli}\n"
+                    f"-----------------------\n"
+                    f"*Abono recibido: ${abono_obj['monto']:,.2f}*\n"
+                    f"-----------------------\n"
+                    f"¡Muchas gracias por tu pago!"
+                )
+            
+            st.text_area("Vista previa del comprobante:", texto_reenvio, height=180, key="txt_reenvio_abono")
+            
+            solo_num = "".join(filter(str.isdigit, str(tel_cli)))
+            if len(solo_num) == 10:
+                solo_num = "52" + solo_num
+                
+            if solo_num:
+                link_reenvio = f"https://wa.me/{solo_num}?text={urllib.parse.quote(texto_reenvio)}"
+                st.link_button("📲 Reenviar Comprobante por WhatsApp", link_reenvio, type="primary", use_container_width=True)
+            else:
+                st.warning("Este cliente no tiene teléfono registrado. Copia el texto de arriba para enviarlo manualmente.")
