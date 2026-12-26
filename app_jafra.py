@@ -1026,11 +1026,22 @@ with tab_historial:
             df_mostrar = df_mostrar[df_mostrar["tipo"].str.contains("Venta", na=False)]
         elif filtro == "Solo Abonos":
             df_mostrar = df_mostrar[df_mostrar["tipo"] == "Abono"]
-            
-        # Mostrar solo las columnas principales en la tabla visual
-        cols_tabla = [c for c in ["fecha", "tipo", "detalle", "monto", "ganancia"] if c in df_mostrar.columns]
-        st.dataframe(df_mostrar[cols_tabla].iloc[::-1], use_container_width=True, hide_index=True)
-        
+        # Mostrar columnas compactas y ordenadas para celular
+        st.write("")
+        cols_tabla = [c for c in ["fecha", "detalle", "monto", "tipo", "ganancia"] if c in df_mostrar.columns]
+        st.dataframe(
+            df_mostrar[cols_tabla].iloc[::-1],
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                "fecha": st.column_config.TextColumn("Fecha", width="small"),
+                "detalle": st.column_config.TextColumn("Detalle", width="medium"),
+                "monto": st.column_config.NumberColumn("Monto", format="$%.2f", width="small"),
+                "tipo": st.column_config.TextColumn("Tipo", width="small"),
+                "ganancia": st.column_config.NumberColumn("Ganancia", format="$%.2f", width="small")
+            }
+        )
+
         csv_historial = df_mostrar[cols_tabla].to_csv(index=False).encode("utf-8-sig")
         st.download_button(
             label="⬇️ Descargar Reporte en Excel (CSV)",
